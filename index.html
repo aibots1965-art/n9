@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Negeri Sembilan SE-15 &amp; SE-16 Complete Election Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="brand" data-i18n="brand_index">ELECTIONDATA.MY · NEGERI SEMBILAN SE-15 &amp; SE-16</div>
+      </div>
+      <div class="controls">
+        <div class="seg-group" aria-label="Language">
+          <button class="seg-btn active" data-lang-btn="en">EN</button>
+          <button class="seg-btn" data-lang-btn="zh">中文</button>
+        </div>
+        <div class="seg-group" aria-label="Font size">
+          <button class="seg-btn" data-font-btn="14">A-</button>
+          <button class="seg-btn active" data-font-btn="16">A</button>
+          <button class="seg-btn" data-font-btn="18">A+</button>
+          <button class="seg-btn" data-font-btn="20">A++</button>
+        </div>
+        <div class="seg-group" aria-label="Theme">
+          <button class="seg-btn active" data-theme-btn="light" data-i18n="light">Light</button>
+          <button class="seg-btn" data-theme-btn="dark" data-i18n="dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="masthead animate-in">
+      <div class="masthead-main">
+        <div class="dateline" data-i18n="index_dateline">NEGERI SEMBILAN STATE ELECTIONS · SE-15 (2023-08-12) &amp; SE-16 (2026-08-01) · 36 DUN SEATS</div>
+        <h1 data-i18n="index_title">Negeri Sembilan SE-15 &amp; SE-16 Complete Election Analysis</h1>
+        <p class="subtitle" data-i18n="index_subtitle">
+          Interactive constituency map and full comparative analysis across all 36 DUN seats. Click any seat on the map or table to inspect its demographics, polling districts (DM), and saluran voting streams.
+        </p>
+      </div>
+      <div class="election-switcher">
+        <span class="switcher-label" data-i18n="election_view">Election View</span>
+        <div class="seg-group">
+          <button class="seg-btn active" data-election-btn="se16" data-i18n="se16_label">SE-16 (2026)</button>
+          <button class="seg-btn" data-election-btn="se15" data-i18n="se15_label">SE-15 (2023)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi-card animate-in stagger-1">
+        <div class="kpi-label" data-i18n="kpi_seats_label">Seats Won (36 DUN)</div>
+        <div class="kpi-value mono" id="kpi-seats-val">—</div>
+        <div class="kpi-seat-strip" id="kpi-seat-strip"></div>
+        <div class="kpi-sub" id="kpi-seats-sub">—</div>
+      </div>
+      <div class="kpi-card animate-in stagger-2">
+        <div class="kpi-label" data-i18n="kpi_turnout_label">Statewide Turnout</div>
+        <div class="kpi-value mono" id="kpi-turnout-val">—</div>
+        <div class="kpi-sub mono" id="kpi-turnout-sub">—</div>
+      </div>
+      <div class="kpi-card animate-in stagger-3">
+        <div class="kpi-label" data-i18n="kpi_popvote_label">Popular Vote Leader</div>
+        <div class="kpi-value" id="kpi-pop-val">—</div>
+        <div class="kpi-sub mono" id="kpi-pop-sub">—</div>
+      </div>
+      <div class="kpi-card animate-in stagger-4">
+        <div class="kpi-label" data-i18n="kpi_swings_label">Seat Swings (SE-15 → SE-16)</div>
+        <div class="kpi-value mono" id="kpi-flip-val">—</div>
+        <div class="kpi-sub mono" id="kpi-flip-sub">—</div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE MAP -->
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 data-i18n="map_section_title">1. Interactive Negeri Sembilan Seat Map</h2>
+        <span class="section-tag" data-i18n="map_section_tag">CLICK ANY SEAT (N.01–N.36) TO OPEN FULL ANALYSIS</span>
+      </div>
+      <div class="panel map-panel">
+        <div class="map-toolbar">
+          <div class="seg-group">
+            <button class="seg-btn active" data-map-coal="ALL" data-i18n="map_all_coalitions">All Coalitions</button>
+            <button class="seg-btn" data-map-coal="BN">BN</button>
+            <button class="seg-btn" data-map-coal="PH">PH</button>
+            <button class="seg-btn" data-map-coal="PN">PN</button>
+          </div>
+          <button class="seg-btn" id="btn-highlight-flips" style="border:1px solid var(--border-strong);border-radius:var(--radius)" data-i18n="map_highlight_flips">Highlight Flipped Seats</button>
+        </div>
+        <div class="map-wrap" id="nsn-map-container"></div>
+        <div style="margin-top:0.65rem;font-size:0.8rem;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem">
+          <span data-i18n="map_click_hint">Hover for quick summary · Click any constituency to view DM &amp; Saluran breakdown</span>
+          <span class="chart-legend" style="margin:0">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--bn)"></span> BN</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--ph)"></span> PH</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--pn)"></span> PN</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STATEWIDE CONTEXT -->
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 data-i18n="state_ctx_title">2. Coalition Seats &amp; Popular Vote (SE-16 vs SE-15)</h2>
+        <span class="section-tag">36 DUN SEATS · SE-16 vs SE-15</span>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3 class="panel-title" data-i18n="s1_seats_title">Seats Won by Coalition (SE-16 vs SE-15)</h3>
+          <div id="state-seats-bars"></div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title" data-i18n="s1_votes_title">Popular Vote Share (SE-16 vs SE-15)</h3>
+          <div id="state-votes-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ALL 36 SEATS TABLE -->
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 data-i18n="all_seats_title">3. All 36 DUN Constituencies Comparison</h2>
+        <span class="section-tag">N.01 – N.36</span>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="seat-search" class="filter-input" data-i18n-placeholder="search_seat_ph" placeholder="Search seat code, name, or candidate..." />
+        <select id="seat-coalition-filter" class="filter-select">
+          <option value="ALL" data-i18n="all_coalitions">All Coalitions</option>
+          <option value="BN">BN</option>
+          <option value="PH">PH</option>
+          <option value="PN">PN</option>
+          <option value="FLIPPED" data-i18n="flipped_only">Flipped Seats Only</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table id="all-seats-table">
+          <thead>
+            <tr>
+              <th data-sort="code" data-i18n="col_seat">Seat</th>
+              <th data-sort="winner" data-i18n="col_winner">Winner</th>
+              <th data-sort="party" data-i18n="col_party">Party</th>
+              <th class="num" data-sort="voters" data-i18n="col_voters">Voters</th>
+              <th class="num" data-sort="turnout" data-i18n="col_turnout">Turnout %</th>
+              <th class="num" data-sort="votes_perc" data-i18n="col_win_votes">Votes (%)</th>
+              <th class="num" data-sort="majority_perc" data-i18n="col_majority">Majority (%)</th>
+              <th data-i18n="col_prev_winner">SE-15 Winner</th>
+              <th data-sort="flipped" data-i18n="col_swing">Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <div data-i18n="footer_src">
+        Source: ElectionData.MY (SE-15 2023-08-12 &amp; SE-16 2026-08-01).
+      </div>
+    </footer>
+  </main>
+
+  <div class="map-tooltip" id="map-tooltip"></div>
+
+  <script>window.STATE_INDEX_DATA = {"se16_coalitions": [["BN", 18, 227067, 35.57], ["PH", 11, 256386, 40.16], ["PN", 7, 130407, 20.43], ["BERSATU+", 0, 16757, 2.62], ["ALONE", 0, 7760, 1.22]], "se15_coalitions": [["PH", 17, 225180, 38.66], ["BN", 14, 129548, 22.24], ["PN", 5, 219303, 37.65], ["ALONE", 0, 8424, 1.45]], "se16_stats": {"voters": 889490, "issued": 646084, "valid": 638377, "turnout": 72.64}, "se15_stats": {"voters": 864425, "issued": 590826, "valid": 582455, "turnout": 68.35}, "seats": [{"code": "N01", "seat": "N.01 Chennah", "flipped": true, "se16": {"winner": "Siow Kong Choon", "party": "MCA", "coalition": "BN", "votes": 5726, "votes_perc": 53.19583797844667, "voters": 14422, "turnout": 75.71071973374012, "majority": 688, "majority_perc": 6.391675956893349}, "se15": {"winner": "Anthony Loke Siew Fook", "party": "DAP", "coalition": "PH", "votes": 5888, "votes_perc": 61.48705096073517, "voters": 14554, "turnout": 66.6826989143878, "majority": 2200, "majority_perc": 22.974101921470343}}, {"code": "N02", "seat": "N.02 Pertang", "flipped": false, "se16": {"winner": "Jalaluddin bin Alias", "party": "UMNO", "coalition": "BN", "votes": 6312, "votes_perc": 68.07592752372736, "voters": 12873, "turnout": 73.00551541987105, "majority": 3719, "majority_perc": 40.110008628127694}, "se15": {"winner": "Jalaluddin bin Alias", "party": "UMNO", "coalition": "BN", "votes": 5634, "votes_perc": 66.45435244161358, "voters": 12897, "turnout": 66.46506939598356, "majority": 2790, "majority_perc": 32.90870488322717}}, {"code": "N03", "seat": "N.03 Sungai Lui", "flipped": false, "se16": {"winner": "Mohd Razi bin Mohd Ali", "party": "UMNO", "coalition": "BN", "votes": 11273, "votes_perc": 78.30103493783427, "voters": 19684, "turnout": 74.29892298313351, "majority": 8466, "majority_perc": 58.80391748280892}, "se15": {"winner": "Mohd Razi bin Mohd Ali", "party": "UMNO", "coalition": "BN", "votes": 6939, "votes_perc": 52.00479652252117, "voters": 20206, "turnout": 67.38592497278036, "majority": 535, "majority_perc": 4.009593045042345}}, {"code": "N04", "seat": "N.04 Klawang", "flipped": true, "se16": {"winner": "Danni Rais", "party": "WAWASAN", "coalition": "PN", "votes": 5310, "votes_perc": 53.89768574908648, "voters": 13355, "turnout": 74.72107824784725, "majority": 1317, "majority_perc": 13.367844092570035}, "se15": {"winner": "Bakri bin Sawir", "party": "AMANAH", "coalition": "PH", "votes": 4598, "votes_perc": 51.18557274852499, "voters": 13163, "turnout": 68.92805591430525, "majority": 577, "majority_perc": 6.42324390515418}}, {"code": "N05", "seat": "N.05 Serting", "flipped": false, "se16": {"winner": "Mohd Fairuz bin Mohd Isa", "party": "PAS", "coalition": "PN", "votes": 16608, "votes_perc": 76.0544030773458, "voters": 30599, "turnout": 72.28340795450832, "majority": 12115, "majority_perc": 55.47923249530613}, "se15": {"winner": "Mohd Fairuz bin Mohd Isa", "party": "PAS", "coalition": "PN", "votes": 10312, "votes_perc": 52.13083261715787, "voters": 30287, "turnout": 65.89295737445109, "majority": 843, "majority_perc": 4.261665234315758}}, {"code": "N06", "seat": "N.06 Palong", "flipped": false, "se16": {"winner": "Mustapha bin Nagoor", "party": "UMNO", "coalition": "BN", "votes": 15197, "votes_perc": 87.93542414072445, "voters": 23555, "turnout": 74.10316281044365, "majority": 13702, "majority_perc": 79.28480499942137}, "se15": {"winner": "Mustapha bin Nagoor", "party": "UMNO", "coalition": "BN", "votes": 7940, "votes_perc": 51.84121180464874, "voters": 23494, "turnout": 65.79552226100282, "majority": 564, "majority_perc": 3.6824236092974667}}, {"code": "N07", "seat": "N.07 Jeram Padang", "flipped": false, "se16": {"winner": "Mohd Zaidy bin Abdul Kadir", "party": "UMNO", "coalition": "BN", "votes": 6854, "votes_perc": 59.106588478785795, "voters": 16590, "turnout": 71.54309825195901, "majority": 4482, "majority_perc": 38.6512590548465}, "se15": {"winner": "Mohd Zaidy bin Abdul Kadir", "party": "UMNO", "coalition": "BN", "votes": 5462, "votes_perc": 53.38676571205161, "voters": 16332, "turnout": 63.421503796228265, "majority": 693, "majority_perc": 6.773531424103216}}, {"code": "N08", "seat": "N.08 Bahau", "flipped": false, "se16": {"winner": "Teo Kok Seong", "party": "DAP", "coalition": "PH", "votes": 9995, "votes_perc": 59.91128693879998, "voters": 25972, "turnout": 65.00462036038812, "majority": 3307, "majority_perc": 19.822573877599954}, "se15": {"winner": "Teo Kok Seong", "party": "DAP", "coalition": "PH", "votes": 11939, "votes_perc": 77.17517776341306, "voters": 25769, "turnout": 60.603826302922116, "majority": 8408, "majority_perc": 54.350355526826114}}, {"code": "N09", "seat": "N.09 Lenggeng", "flipped": false, "se16": {"winner": "Mohd Asna bin Amin", "party": "UMNO", "coalition": "BN", "votes": 15960, "votes_perc": 71.64983164983165, "voters": 28880, "turnout": 78.0747922437673, "majority": 9994, "majority_perc": 44.866442199775534}, "se15": {"winner": "Mohd Asna bin Amin", "party": "UMNO", "coalition": "BN", "votes": 10040, "votes_perc": 50.70963179958584, "voters": 27386, "turnout": 73.08113634703864, "majority": 685, "majority_perc": 3.459770695489671}}, {"code": "N10", "seat": "N.10 Nilai", "flipped": false, "se16": {"winner": "Arul Kumar a/l Jambunathan", "party": "DAP", "coalition": "PH", "votes": 15797, "votes_perc": 48.777249428765515, "voters": 45911, "turnout": 71.34020169458299, "majority": 5937, "majority_perc": 18.33199530661397}, "se15": {"winner": "Arul Kumar a/l Jambunathan", "party": "DAP", "coalition": "PH", "votes": 19133, "votes_perc": 66.28672394678492, "voters": 42168, "turnout": 68.98833238474673, "majority": 10889, "majority_perc": 37.72519401330377}}, {"code": "N11", "seat": "N.11 Lobak", "flipped": false, "se16": {"winner": "Chew Seh Yong", "party": "DAP", "coalition": "PH", "votes": 13064, "votes_perc": 86.66003316749585, "voters": 23079, "turnout": 66.19870878287621, "majority": 11053, "majority_perc": 73.32006633499171}, "se15": {"winner": "Chew Seh Yong", "party": "DAP", "coalition": "PH", "votes": 14357, "votes_perc": 94.39184746877055, "voters": 23193, "turnout": 66.05872461518561, "majority": 13504, "majority_perc": 88.78369493754109}}, {"code": "N12", "seat": "N.12 Temiang", "flipped": false, "se16": {"winner": "Ho Weng Wah", "party": "DAP", "coalition": "PH", "votes": 5249, "votes_perc": 57.498083032095515, "voters": 12947, "turnout": 71.12072294740094, "majority": 1883, "majority_perc": 20.626574652207253}, "se15": {"winner": "Ng Chin Tsai", "party": "DAP", "coalition": "PH", "votes": 5710, "votes_perc": 63.5008896797153, "voters": 13085, "turnout": 69.30836836071838, "majority": 3068, "majority_perc": 34.119217081850536}}, {"code": "N13", "seat": "N.13 Sikamat", "flipped": true, "se16": {"winner": "Razali bin Abu Samah", "party": "WAWASAN", "coalition": "PN", "votes": 15052, "votes_perc": 57.364991043866, "voters": 34103, "turnout": 77.50931003137553, "majority": 4413, "majority_perc": 16.818476313883913}, "se15": {"winner": "Aminuddin bin Harun", "party": "PKR", "coalition": "PH", "votes": 12730, "votes_perc": 54.823428079242035, "voters": 32343, "turnout": 72.48554555854435, "majority": 2662, "majority_perc": 11.464254952627046}}, {"code": "N14", "seat": "N.14 Ampangan", "flipped": true, "se16": {"winner": "Mohamad Rafie bin Ab Malek", "party": "PAS", "coalition": "PN", "votes": 9934, "votes_perc": 61.449956699245334, "voters": 21336, "turnout": 76.47169103862016, "majority": 3969, "majority_perc": 24.55152789805765}, "se15": {"winner": "Tengku Zamrah binti Tengku Sulaiman", "party": "PKR", "coalition": "PH", "votes": 6054, "votes_perc": 40.74572620810338, "voters": 20992, "turnout": 71.2795350609756, "majority": 329, "majority_perc": 2.214295329115628}}, {"code": "N15", "seat": "N.15 Juasseh", "flipped": false, "se16": {"winner": "Ismail bin Lasim", "party": "UMNO", "coalition": "BN", "votes": 6907, "votes_perc": 67.5237071072441, "voters": 13671, "turnout": 75.48825982005705, "majority": 4091, "majority_perc": 39.99413432398084}, "se15": {"winner": "Bibi Sharliza binti Mohd Khalid", "party": "UMNO", "coalition": "BN", "votes": 4549, "votes_perc": 50.432372505543235, "voters": 13408, "turnout": 68.03400954653938, "majority": 78, "majority_perc": 0.8647450110864745}}, {"code": "N16", "seat": "N.16 Seri Menanti", "flipped": false, "se16": {"winner": "Muhammad Sufian bin Maradzi", "party": "UMNO", "coalition": "BN", "votes": 5858, "votes_perc": 75.52862300154719, "voters": 10105, "turnout": 77.63483424047502, "majority": 4323, "majority_perc": 55.73749355337802}, "se15": {"winner": "Muhammad Sufian bin Maradzi", "party": "UMNO", "coalition": "BN", "votes": 3711, "votes_perc": 52.62336925694838, "voters": 10045, "turnout": 70.96067695370832, "majority": 370, "majority_perc": 5.246738513896767}}, {"code": "N17", "seat": "N.17 Senaling", "flipped": false, "se16": {"winner": "Mohamad Qayyum bin Abd Jalil", "party": "UMNO", "coalition": "BN", "votes": 5034, "votes_perc": 68.5550864769168, "voters": 9903, "turnout": 75.22972836514188, "majority": 3157, "majority_perc": 42.99332697807436}, "se15": {"winner": "Ismail bin Lasim", "party": "UMNO", "coalition": "BN", "votes": 3724, "votes_perc": 54.87768936044798, "voters": 9886, "turnout": 69.31013554521546, "majority": 662, "majority_perc": 9.755378720895962}}, {"code": "N18", "seat": "N.18 Pilah", "flipped": true, "se16": {"winner": "S Leza binti Md Yasin", "party": "UMNO", "coalition": "BN", "votes": 6830, "votes_perc": 52.82289249806651, "voters": 18034, "turnout": 72.40212931130088, "majority": 730, "majority_perc": 5.645784996133024}, "se15": {"winner": "Noorzunita Begum binti Mohd Ibrahim", "party": "PKR", "coalition": "PH", "votes": 6222, "votes_perc": 54.74703035635724, "voters": 17692, "turnout": 64.96156454894869, "majority": 1079, "majority_perc": 9.494060712714475}}, {"code": "N19", "seat": "N.19 Johol", "flipped": false, "se16": {"winner": "Saiful Yazan bin Sulaiman", "party": "UMNO", "coalition": "BN", "votes": 6663, "votes_perc": 74.50519959745053, "voters": 12331, "turnout": 73.48957910956126, "majority": 4383, "majority_perc": 49.01039919490104}, "se15": {"winner": "Saiful Yazan bin Sulaiman", "party": "UMNO", "coalition": "BN", "votes": 5228, "votes_perc": 62.693368509413595, "voters": 12313, "turnout": 68.31803784617884, "majority": 2117, "majority_perc": 25.386737018827198}}, {"code": "N20", "seat": "N.20 Labu", "flipped": true, "se16": {"winner": "Siti Nur Umaira binti Hasim", "party": "UMNO", "coalition": "BN", "votes": 14209, "votes_perc": 56.55548479541474, "voters": 32884, "turnout": 77.17735068726432, "majority": 5279, "majority_perc": 21.01178156344531}, "se15": {"winner": "Mohamad Hanifah bin Abu Baker (Anip Abu Baker)", "party": "BERSATU", "coalition": "PN", "votes": 11661, "votes_perc": 53.781938935522554, "voters": 30478, "turnout": 71.7665201128683, "majority": 1640, "majority_perc": 7.563877871045106}}, {"code": "N21", "seat": "N.21 Bukit Kepayang", "flipped": false, "se16": {"winner": "Nicole Tan Lee Koon", "party": "DAP", "coalition": "PH", "votes": 24096, "votes_perc": 73.05138699408822, "voters": 49568, "turnout": 67.28534538411878, "majority": 15207, "majority_perc": 46.102773988176445}, "se15": {"winner": "Nicole Tan Lee Koon", "party": "DAP", "coalition": "PH", "votes": 24626, "votes_perc": 80.7701138115386, "voters": 46229, "turnout": 66.33065824482468, "majority": 19684, "majority_perc": 64.560989209223}}, {"code": "N22", "seat": "N.22 Rahang", "flipped": false, "se16": {"winner": "Desmond Siau Meow Kong", "party": "DAP", "coalition": "PH", "votes": 7896, "votes_perc": 59.02668759811617, "voters": 19715, "turnout": 69.04387522191226, "majority": 2975, "majority_perc": 22.239665096807954}, "se15": {"winner": "Desmond Siau Meow Kong", "party": "DAP", "coalition": "PH", "votes": 9868, "votes_perc": 74.17318099819603, "voters": 20182, "turnout": 66.77237142007729, "majority": 6432, "majority_perc": 48.34636199639206}}, {"code": "N23", "seat": "N.23 Mambau", "flipped": false, "se16": {"winner": "Lee Kai Yet", "party": "DAP", "coalition": "PH", "votes": 15758, "votes_perc": 78.01376305757711, "voters": 30346, "turnout": 67.25762868252816, "majority": 12103, "majority_perc": 59.918807861775335}, "se15": {"winner": "Yap Yew Weng", "party": "DAP", "coalition": "PH", "votes": 17039, "votes_perc": 88.28039997927569, "voters": 28952, "turnout": 67.20088422216082, "majority": 14940, "majority_perc": 77.4053157867468}}, {"code": "N24", "seat": "N.24 Seremban Jaya", "flipped": false, "se16": {"winner": "Mugunthan a/l Subramaniam", "party": "DAP", "coalition": "PH", "votes": 14171, "votes_perc": 61.69888540578196, "voters": 33015, "turnout": 70.3498409813721, "majority": 5701, "majority_perc": 24.821490769766633}, "se15": {"winner": "Gunasekaren a/l Palasamy", "party": "DAP", "coalition": "PH", "votes": 17080, "votes_perc": 79.60106259029688, "voters": 32290, "turnout": 67.09197894084856, "majority": 12703, "majority_perc": 59.20212518059375}}, {"code": "N25", "seat": "N.25 Paroi", "flipped": false, "se16": {"winner": "Kamarol Ridzuan bin Mohd Zain", "party": "PAS", "coalition": "PN", "votes": 32004, "votes_perc": 64.97746375928858, "voters": 64998, "turnout": 76.59466445121387, "majority": 16959, "majority_perc": 34.43172128152028}, "se15": {"winner": "Kamarol Ridzuan bin Mohd Zain", "party": "PAS", "coalition": "PN", "votes": 23840, "votes_perc": 55.33248230242543, "voters": 60704, "turnout": 71.61801528729573, "majority": 5539, "majority_perc": 12.855982360450271}}, {"code": "N26", "seat": "N.26 Chembong", "flipped": false, "se16": {"winner": "Zaifulbahri bin Idris", "party": "UMNO", "coalition": "BN", "votes": 17160, "votes_perc": 83.47521525514424, "voters": 26547, "turnout": 78.10675405883904, "majority": 13763, "majority_perc": 66.95043051028846}, "se15": {"winner": "Zaifulbahri bin Idris", "party": "UMNO", "coalition": "BN", "votes": 11261, "votes_perc": 61.91785341177764, "voters": 25625, "turnout": 71.7619512195122, "majority": 4335, "majority_perc": 23.835706823555284}}, {"code": "N27", "seat": "N.27 Rantau", "flipped": false, "se16": {"winner": "Mohamad bin Hasan (Tok Mat)", "party": "UMNO", "coalition": "BN", "votes": 19050, "votes_perc": 73.03887738670348, "voters": 34831, "turnout": 75.74000172260342, "majority": 12018, "majority_perc": 46.07775477340695}, "se15": {"winner": "Mohamad bin Hasan (Tok Mat)", "party": "UMNO", "coalition": "BN", "votes": 16957, "votes_perc": 71.74832867902174, "voters": 32890, "turnout": 72.46579507449073, "majority": 10280, "majority_perc": 43.49665735804349}}, {"code": "N28", "seat": "N.28 Kota", "flipped": false, "se16": {"winner": "Suhaimi bin Aini", "party": "UMNO", "coalition": "BN", "votes": 10177, "votes_perc": 78.58080457107559, "voters": 16744, "turnout": 78.14142379359771, "majority": 7693, "majority_perc": 59.40081846961625}, "se15": {"winner": "Suhaimi bin Aini", "party": "UMNO", "coalition": "BN", "votes": 5869, "votes_perc": 50.58174610014652, "voters": 16510, "turnout": 71.00545124167171, "majority": 135, "majority_perc": 1.1634922002930277}}, {"code": "N29", "seat": "N.29 Chuah", "flipped": false, "se16": {"winner": "Yew Boon Lye", "party": "PKR", "coalition": "PH", "votes": 6621, "votes_perc": 61.803416409969195, "voters": 15129, "turnout": 71.63064313569964, "majority": 2529, "majority_perc": 23.606832819938393}, "se15": {"winner": "Yew Boon Lye", "party": "PKR", "coalition": "PH", "votes": 8172, "votes_perc": 81.3458092773243, "voters": 15095, "turnout": 67.30043060616097, "majority": 6298, "majority_perc": 62.69161855464862}}, {"code": "N30", "seat": "N.30 Lukut", "flipped": false, "se16": {"winner": "Choo Ken Hwa", "party": "DAP", "coalition": "PH", "votes": 11905, "votes_perc": 63.79615240340818, "voters": 28219, "turnout": 66.99386937878734, "majority": 5717, "majority_perc": 30.63608595466481}, "se15": {"winner": "Choo Ken Hwa", "party": "DAP", "coalition": "PH", "votes": 13696, "votes_perc": 79.36489540476327, "voters": 26806, "turnout": 64.9779900022383, "majority": 10135, "majority_perc": 58.72979080952657}}, {"code": "N31", "seat": "N.31 Bagan Pinang", "flipped": false, "se16": {"winner": "Abdul Fatah bin Zakaria", "party": "PAS", "coalition": "PN", "votes": 14603, "votes_perc": 74.48610048457026, "voters": 27451, "turnout": 73.16309059779243, "majority": 10137, "majority_perc": 51.7061973986228}, "se15": {"winner": "Abdul Fatah bin Zakaria", "party": "PAS", "coalition": "PN", "votes": 10921, "votes_perc": 59.301694178974806, "voters": 27790, "turnout": 75.67830154731918, "majority": 3426, "majority_perc": 18.60338835794961}}, {"code": "N32", "seat": "N.32 Linggi", "flipped": false, "se16": {"winner": "Mohd Faizal bin Ramli", "party": "UMNO", "coalition": "BN", "votes": 9139, "votes_perc": 58.23615624800866, "voters": 20677, "turnout": 77.06146926536732, "majority": 2976, "majority_perc": 18.963869241062895}, "se15": {"winner": "Mohd Faizal bin Ramli", "party": "UMNO", "coalition": "BN", "votes": 7832, "votes_perc": 55.14327958881926, "voters": 20696, "turnout": 70.30827212988017, "majority": 1461, "majority_perc": 10.286559177638527}}, {"code": "N33", "seat": "N.33 Sri Tanjung", "flipped": false, "se16": {"winner": "Rajasekaran a/l Gunnasekaran (Dr. Raja)", "party": "PKR", "coalition": "PH", "votes": 6702, "votes_perc": 50.4326886898939, "voters": 19590, "turnout": 68.54007146503318, "majority": 1335, "majority_perc": 10.045902626232223}, "se15": {"winner": "Rajasekaran a/l Gunnasekaran (Dr. Raja)", "party": "PKR", "coalition": "PH", "votes": 8239, "votes_perc": 66.0070501522192, "voters": 19431, "turnout": 64.8396891565025, "majority": 3996, "majority_perc": 32.014100304438394}}, {"code": "N34", "seat": "N.34 Gemas", "flipped": false, "se16": {"winner": "Ridzuan bin Ahmad", "party": "WAWASAN", "coalition": "PN", "votes": 16153, "votes_perc": 78.05644148062241, "voters": 29600, "turnout": 70.75, "majority": 12624, "majority_perc": 61.003189330240644}, "se15": {"winner": "Ridzuan bin Ahmad", "party": "BERSATU", "coalition": "PN", "votes": 11653, "votes_perc": 57.72812840582582, "voters": 29648, "turnout": 68.98610361575822, "majority": 3120, "majority_perc": 15.45625681165164}}, {"code": "N35", "seat": "N.35 Gemencheh", "flipped": false, "se16": {"winner": "Suhaimizan bin Bizar (Hai)", "party": "UMNO", "coalition": "BN", "votes": 12175, "votes_perc": 71.79925694403492, "voters": 24916, "turnout": 68.87943490126827, "majority": 7393, "majority_perc": 43.598513888069824}, "se15": {"winner": "Suhaimizan bin Bizar (Hai)", "party": "UMNO", "coalition": "BN", "votes": 8905, "votes_perc": 57.914932362122784, "voters": 24602, "turnout": 63.08023737907488, "majority": 2434, "majority_perc": 15.829864724245576}}, {"code": "N36", "seat": "N.36 Repah", "flipped": true, "se16": {"winner": "Koh Kim Swee", "party": "MCA", "coalition": "BN", "votes": 9779, "votes_perc": 51.16145233859998, "voters": 27910, "turnout": 69.19742027946972, "majority": 444, "majority_perc": 2.322904677199958}, "se15": {"winner": "Veerapan a/l Superamaniam", "party": "DAP", "coalition": "PH", "votes": 11507, "votes_perc": 67.43436474449133, "voters": 27284, "turnout": 63.322826565019795, "majority": 5950, "majority_perc": 34.86872948898265}}]};</script>
+  <script src="assets/geo.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/index.js"></script>
+</body>
+</html>
