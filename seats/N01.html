@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N.01 Chennah — Negeri Sembilan SE-15 &amp; SE-16 Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <a class="back-link" href="../index.html">← <span data-i18n="back_to_map">State Map &amp; Index</span></a>
+        <div class="brand" data-i18n="brand_seat">ELECTIONDATA.MY · NEGERI SEMBILAN</div>
+      </div>
+      <div class="controls">
+        <div class="seg-group" aria-label="Language">
+          <button class="seg-btn active" data-lang-btn="en">EN</button>
+          <button class="seg-btn" data-lang-btn="zh">中文</button>
+        </div>
+        <div class="seg-group" aria-label="Font size">
+          <button class="seg-btn" data-font-btn="14">A-</button>
+          <button class="seg-btn active" data-font-btn="16">A</button>
+          <button class="seg-btn" data-font-btn="18">A+</button>
+          <button class="seg-btn" data-font-btn="20">A++</button>
+        </div>
+        <div class="seg-group" aria-label="Theme">
+          <button class="seg-btn active" data-theme-btn="light" data-i18n="light">Light</button>
+          <button class="seg-btn" data-theme-btn="dark" data-i18n="dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="masthead animate-in">
+      <div class="masthead-main">
+        <div class="dateline" id="seat-dateline">NEGERI SEMBILAN</div>
+        <h1 id="seat-title">N.01 Chennah</h1>
+        <p class="subtitle" id="seat-subtitle"></p>
+      </div>
+      <div class="election-switcher">
+        <span class="switcher-label" data-i18n="election_view">Election View</span>
+        <div class="seg-group">
+          <button class="seg-btn active" data-election-btn="se16" data-i18n="se16_label">SE-16 (2026)</button>
+          <button class="seg-btn" data-election-btn="se15" data-i18n="se15_label">SE-15 (2023)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi-card animate-in stagger-1">
+        <div class="kpi-label" data-i18n="winner_label">Winner</div>
+        <div class="kpi-value" id="kpi-win-name">—</div>
+        <div class="kpi-sub mono" id="kpi-win-sub">—</div>
+      </div>
+      <div class="kpi-card animate-in stagger-2">
+        <div class="kpi-label" data-i18n="runner_label">Runner-up</div>
+        <div class="kpi-value" id="kpi-run-name">—</div>
+        <div class="kpi-sub mono" id="kpi-run-sub">—</div>
+      </div>
+      <div class="kpi-card animate-in stagger-3">
+        <div class="kpi-label" data-i18n="majority_turnout_label">Majority &amp; Turnout</div>
+        <div class="kpi-value mono" id="kpi-maj-val">—</div>
+        <div class="kpi-sub mono" id="kpi-maj-sub">—</div>
+      </div>
+      <div class="kpi-card animate-in stagger-4">
+        <div class="kpi-label" data-i18n="swing_label">Turnout &amp; Swing vs Prior</div>
+        <div class="kpi-value" id="kpi-swing-val">—</div>
+        <div class="kpi-sub mono" id="kpi-swing-sub">—</div>
+      </div>
+    </section>
+
+    <section class="insights reveal">
+      <h2 data-i18n="seat_insights_title">Key Findings</h2>
+      <ul id="insights-list"></ul>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 data-i18n="s_demo_title">1. Electorate Profile &amp; SE-15 vs SE-16 Comparison</h2>
+        <span class="section-tag" id="demo-voters-tag">—</span>
+      </div>
+      <div class="two-col" style="margin-bottom:1.25rem">
+        <div class="panel">
+          <h3 class="panel-title" data-i18n="s_ethnic_title">Ethnic &amp; Gender Profile</h3>
+          <div id="demo-ethnic-bars"></div>
+          <h3 class="panel-title" style="margin-top:1.25rem" data-i18n="s_age_title">Age Distribution</h3>
+          <div class="chart-wrap" id="demo-age-chart"></div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title" data-i18n="s_hist_title">Contest Comparison: SE-15 (2023) vs SE-16 (2026)</h3>
+          <div class="table-wrap" style="margin-bottom:1.15rem">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="col_metric">Metric</th>
+                  <th class="num">SE-15 (2023)</th>
+                  <th class="num">SE-16 (2026)</th>
+                </tr>
+              </thead>
+              <tbody id="seat-compare-body"></tbody>
+            </table>
+          </div>
+          <h3 class="panel-title" data-i18n="s_cands_title">Candidate Results</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="col_cand">Candidate</th>
+                  <th data-i18n="col_party">Party</th>
+                  <th class="num" data-i18n="col_votes">Votes</th>
+                  <th class="num">%</th>
+                  <th data-i18n="col_swing">Status</th>
+                </tr>
+              </thead>
+              <tbody id="cands-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 data-i18n="s_dm_title">2. Polling District (DM) Breakdown</h2>
+        <span class="section-tag" id="dm-count-tag">—</span>
+      </div>
+      <div class="panel" style="margin-bottom:1.25rem">
+        <div class="chart-legend" id="dm-legend"></div>
+        <div id="dm-bars"></div>
+      </div>
+      <div class="table-wrap">
+        <table id="dm-table">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 data-i18n="s_sal_title">3. Saluran (Voting Stream) Deep Dive</h2>
+        <span class="section-tag" id="sal-count-tag">—</span>
+      </div>
+      <div class="panel" style="margin-bottom:1.25rem">
+        <h3 class="panel-title" data-i18n="s_sal_chart_title">Generational Pattern: Saluran 1 (Oldest) to Youngest Streams</h3>
+        <div class="chart-legend" id="sal-legend"></div>
+        <div class="chart-wrap" id="saluran-trend-chart"></div>
+      </div>
+      <div class="filter-bar">
+        <select id="sal-dm-filter" class="filter-select"></select>
+        <select id="sal-num-filter" class="filter-select"></select>
+        <input type="text" id="sal-search" class="filter-input" data-i18n-placeholder="search_pm_ph" placeholder="Search polling centre (PM)..." />
+      </div>
+      <div class="table-wrap">
+        <table id="saluran-table">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <nav class="seat-nav">
+      <span></span>
+      <a class="seat-nav-btn" href="../index.html" data-i18n="back_to_map">State Map &amp; Index</a>
+      <a class="seat-nav-btn" href="N02.html">N.02 Pertang →</a>
+    </nav>
+
+    <footer>
+      <div data-i18n="footer_src">
+        Source: ElectionData.MY (SE-15 2023-08-12 &amp; SE-16 2026-08-01).
+      </div>
+    </footer>
+  </main>
+
+  <script>window.SEAT_DATA = {"seat": "N.01 Chennah", "code": "N01", "se15": {"stats": {"date": "2023-08-12", "voters_total": 14554, "ballots_issued": 9705, "ballots_not_returned": 14, "votes_rejected": 115, "votes_valid": 9576, "majority": 2200, "n_candidates": 2, "voter_turnout": 66.6826989143878, "majority_perc": 22.974101921470343, "votes_rejected_perc": 1.1866680425136726}, "cands": [{"ballot_order": 2, "uid": "VVDYK", "name": "Anthony Loke Siew Fook", "sex": "M", "ethnicity": "Chinese", "age": 46, "party": "DAP", "party_uid": "021-DAP", "coalition": "PH", "coalition_uid": "007-PH", "votes": 5888, "votes_perc": 61.48705096073517, "rank": 1, "result": "won"}, {"ballot_order": 1, "uid": "K5KRZ", "name": "Rosmadi bin Arif", "sex": "M", "ethnicity": "Malay", "age": 52, "party": "BERSATU", "party_uid": "107-BERSATU", "coalition": "PN", "coalition_uid": "011-PN", "votes": 3688, "votes_perc": 38.512949039264825, "rank": 2, "result": "lost"}], "demo": {"voters_total": 14554, "male": 7512, "female": 7042, "ages": [["18-20", 522], ["21-29", 2188], ["30-39", 2967], ["40-49", 2685], ["50-59", 2396], ["60-69", 2031], ["70-79", 1195], ["80-89", 492], ["90+", 78]], "ethnic": {"malay": 6735, "chinese": 6445, "indian": 300, "orang_asli": 875, "other": 169}, "votertype": {"regular": 14520, "early": 32, "postal": 2}}, "dm": [{"dm": "126/01/00 Undi Awal", "num_saluran": 1, "voters": 32, "issued": 29, "valid": 29, "rejected": 0, "cand_votes": {"K5KRZ": 20, "VVDYK": 9}, "turnout": 90.62}, {"dm": "126/01/01 Kampong Sungai Buloh", "num_saluran": 2, "voters": 989, "issued": 675, "valid": 672, "rejected": 3, "cand_votes": {"K5KRZ": 394, "VVDYK": 278}, "turnout": 68.25}, {"dm": "126/01/02 Durian Tipus", "num_saluran": 2, "voters": 793, "issued": 484, "valid": 480, "rejected": 4, "cand_votes": {"K5KRZ": 149, "VVDYK": 331}, "turnout": 61.03}, {"dm": "126/01/03 Simpang Durian", "num_saluran": 4, "voters": 2137, "issued": 1260, "valid": 1245, "rejected": 15, "cand_votes": {"K5KRZ": 533, "VVDYK": 712}, "turnout": 58.96}, {"dm": "126/01/04 Kampong Chennah", "num_saluran": 3, "voters": 1733, "issued": 1170, "valid": 1138, "rejected": 32, "cand_votes": {"K5KRZ": 523, "VVDYK": 615}, "turnout": 67.51}, {"dm": "126/01/05 Pekan Titi", "num_saluran": 7, "voters": 4111, "issued": 2687, "valid": 2667, "rejected": 20, "cand_votes": {"K5KRZ": 467, "VVDYK": 2200}, "turnout": 65.36}, {"dm": "126/01/06 Sungai Muntoh", "num_saluran": 3, "voters": 1518, "issued": 999, "valid": 990, "rejected": 9, "cand_votes": {"K5KRZ": 470, "VVDYK": 520}, "turnout": 65.81}, {"dm": "126/01/07 Kampong Seperi", "num_saluran": 2, "voters": 394, "issued": 300, "valid": 297, "rejected": 3, "cand_votes": {"K5KRZ": 216, "VVDYK": 81}, "turnout": 76.14}, {"dm": "126/01/08 Petaling", "num_saluran": 4, "voters": 2322, "issued": 1605, "valid": 1585, "rejected": 20, "cand_votes": {"K5KRZ": 570, "VVDYK": 1015}, "turnout": 69.12}, {"dm": "126/01/09 Kampong Gagu", "num_saluran": 1, "voters": 523, "issued": 381, "valid": 380, "rejected": 1, "cand_votes": {"K5KRZ": 282, "VVDYK": 98}, "turnout": 72.85}, {"dm": "126/01/UP Undi Pos", "num_saluran": 1, "voters": 0, "issued": 115, "valid": 93, "rejected": 8, "cand_votes": {"K5KRZ": 64, "VVDYK": 29}, "turnout": null}], "saluran": [{"dm": "126/01/00 Undi Awal", "pm": "Khemah A IPD Jelebu", "saluran": 1, "voters_total": 32, "ballots_issued": 29, "votes_valid": 29, "votes_rejected": 0, "turnout": 90.62, "avg_age": 36.4, "chinese_pct": 0, "malay_pct": 87.5, "indian_pct": 0, "cand_votes": {"K5KRZ": 20, "VVDYK": 9}}, {"dm": "126/01/01 Kampong Sungai Buloh", "pm": "SK Sungai Buloh", "saluran": 1, "voters_total": 450, "ballots_issued": 325, "votes_valid": 325, "votes_rejected": 0, "turnout": 72.22, "avg_age": 60, "chinese_pct": 0.2, "malay_pct": 99.3, "indian_pct": 0, "cand_votes": {"K5KRZ": 165, "VVDYK": 160}}, {"dm": "126/01/01 Kampong Sungai Buloh", "pm": "SK Sungai Buloh", "saluran": 2, "voters_total": 539, "ballots_issued": 350, "votes_valid": 347, "votes_rejected": 3, "turnout": 64.94, "avg_age": 31.1, "chinese_pct": 0, "malay_pct": 99.3, "indian_pct": 0, "cand_votes": {"K5KRZ": 229, "VVDYK": 118}}, {"dm": "126/01/02 Durian Tipus", "pm": "SK Durian Tipus", "saluran": 1, "voters_total": 450, "ballots_issued": 267, "votes_valid": 265, "votes_rejected": 2, "turnout": 59.33, "avg_age": 62.9, "chinese_pct": 55.1, "malay_pct": 33.1, "indian_pct": 3.8, "cand_votes": {"K5KRZ": 73, "VVDYK": 192}}, {"dm": "126/01/02 Durian Tipus", "pm": "SK Durian Tipus", "saluran": 2, "voters_total": 343, "ballots_issued": 217, "votes_valid": 215, "votes_rejected": 2, "turnout": 63.27, "avg_age": 30.4, "chinese_pct": 16, "malay_pct": 36.2, "indian_pct": 2.3, "cand_votes": {"K5KRZ": 76, "VVDYK": 139}}, {"dm": "126/01/03 Simpang Durian", "pm": "SMK Teriang Hilir", "saluran": 1, "voters_total": 450, "ballots_issued": 292, "votes_valid": 282, "votes_rejected": 10, "turnout": 64.89, "avg_age": 66.3, "chinese_pct": 27.3, "malay_pct": 67.1, "indian_pct": 4.9, "cand_votes": {"K5KRZ": 98, "VVDYK": 184}}, {"dm": "126/01/03 Simpang Durian", "pm": "SMK Teriang Hilir", "saluran": 2, "voters_total": 562, "ballots_issued": 346, "votes_valid": 344, "votes_rejected": 2, "turnout": 61.57, "avg_age": 51, "chinese_pct": 31.9, "malay_pct": 60.1, "indian_pct": 6.8, "cand_votes": {"K5KRZ": 131, "VVDYK": 213}}, {"dm": "126/01/03 Simpang Durian", "pm": "SMK Teriang Hilir", "saluran": 3, "voters_total": 562, "ballots_issued": 330, "votes_valid": 329, "votes_rejected": 1, "turnout": 58.72, "avg_age": 37.4, "chinese_pct": 29.5, "malay_pct": 60.9, "indian_pct": 6.4, "cand_votes": {"K5KRZ": 162, "VVDYK": 167}}, {"dm": "126/01/03 Simpang Durian", "pm": "SMK Teriang Hilir", "saluran": 4, "voters_total": 563, "ballots_issued": 292, "votes_valid": 290, "votes_rejected": 2, "turnout": 51.87, "avg_age": 25.2, "chinese_pct": 17.6, "malay_pct": 68.6, "indian_pct": 5.7, "cand_votes": {"K5KRZ": 142, "VVDYK": 148}}, {"dm": "126/01/04 Kampong Chennah", "pm": "SK Datuk Undang Abdullah", "saluran": 1, "voters_total": 450, "ballots_issued": 323, "votes_valid": 309, "votes_rejected": 14, "turnout": 71.78, "avg_age": 63.5, "chinese_pct": 32.2, "malay_pct": 46.4, "indian_pct": 0.2, "cand_votes": {"K5KRZ": 112, "VVDYK": 197}}, {"dm": "126/01/04 Kampong Chennah", "pm": "SK Datuk Undang Abdullah", "saluran": 2, "voters_total": 641, "ballots_issued": 411, "votes_valid": 404, "votes_rejected": 7, "turnout": 64.12, "avg_age": 43.1, "chinese_pct": 11.5, "malay_pct": 52.1, "indian_pct": 0.5, "cand_votes": {"K5KRZ": 209, "VVDYK": 195}}, {"dm": "126/01/04 Kampong Chennah", "pm": "SK Datuk Undang Abdullah", "saluran": 3, "voters_total": 642, "ballots_issued": 436, "votes_valid": 425, "votes_rejected": 11, "turnout": 67.91, "avg_age": 26.5, "chinese_pct": 6.2, "malay_pct": 35.2, "indian_pct": 0.3, "cand_votes": {"K5KRZ": 202, "VVDYK": 223}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 1, "voters_total": 450, "ballots_issued": 277, "votes_valid": 272, "votes_rejected": 5, "turnout": 61.56, "avg_age": 75.1, "chinese_pct": 89.8, "malay_pct": 8.7, "indian_pct": 1.3, "cand_votes": {"K5KRZ": 33, "VVDYK": 239}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 2, "voters_total": 450, "ballots_issued": 336, "votes_valid": 329, "votes_rejected": 7, "turnout": 74.67, "avg_age": 69.5, "chinese_pct": 91.3, "malay_pct": 7.6, "indian_pct": 0.9, "cand_votes": {"K5KRZ": 29, "VVDYK": 300}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 3, "voters_total": 450, "ballots_issued": 333, "votes_valid": 331, "votes_rejected": 2, "turnout": 74.0, "avg_age": 61.8, "chinese_pct": 89.6, "malay_pct": 9.6, "indian_pct": 0.9, "cand_votes": {"K5KRZ": 36, "VVDYK": 295}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 4, "voters_total": 690, "ballots_issued": 450, "votes_valid": 448, "votes_rejected": 2, "turnout": 65.22, "avg_age": 53.9, "chinese_pct": 87.4, "malay_pct": 10.9, "indian_pct": 1.2, "cand_votes": {"K5KRZ": 58, "VVDYK": 390}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 5, "voters_total": 690, "ballots_issued": 452, "votes_valid": 452, "votes_rejected": 0, "turnout": 65.51, "avg_age": 44.8, "chinese_pct": 77.4, "malay_pct": 19.7, "indian_pct": 2.5, "cand_votes": {"K5KRZ": 98, "VVDYK": 354}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 6, "voters_total": 690, "ballots_issued": 426, "votes_valid": 425, "votes_rejected": 1, "turnout": 61.74, "avg_age": 36.4, "chinese_pct": 71.7, "malay_pct": 25.9, "indian_pct": 2, "cand_votes": {"K5KRZ": 117, "VVDYK": 308}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 7, "voters_total": 691, "ballots_issued": 413, "votes_valid": 410, "votes_rejected": 3, "turnout": 59.77, "avg_age": 25.7, "chinese_pct": 77.4, "malay_pct": 19.7, "indian_pct": 2, "cand_votes": {"K5KRZ": 96, "VVDYK": 314}}, {"dm": "126/01/06 Sungai Muntoh", "pm": "SJK (C) Kg. Baru Sungai Muntoh", "saluran": 1, "voters_total": 450, "ballots_issued": 327, "votes_valid": 321, "votes_rejected": 6, "turnout": 72.67, "avg_age": 68.6, "chinese_pct": 61.3, "malay_pct": 37.3, "indian_pct": 1.3, "cand_votes": {"K5KRZ": 106, "VVDYK": 215}}, {"dm": "126/01/06 Sungai Muntoh", "pm": "SJK (C) Kg. Baru Sungai Muntoh", "saluran": 2, "voters_total": 534, "ballots_issued": 341, "votes_valid": 338, "votes_rejected": 3, "turnout": 63.86, "avg_age": 47, "chinese_pct": 50.7, "malay_pct": 47.8, "indian_pct": 0.6, "cand_votes": {"K5KRZ": 136, "VVDYK": 202}}, {"dm": "126/01/06 Sungai Muntoh", "pm": "SJK (C) Kg. Baru Sungai Muntoh", "saluran": 3, "voters_total": 534, "ballots_issued": 331, "votes_valid": 331, "votes_rejected": 0, "turnout": 61.99, "avg_age": 29.7, "chinese_pct": 23.2, "malay_pct": 75.5, "indian_pct": 0.6, "cand_votes": {"K5KRZ": 228, "VVDYK": 103}}, {"dm": "126/01/07 Kampong Seperi", "pm": "SK Sepri Tengah", "saluran": 1, "voters_total": 105, "ballots_issued": 78, "votes_valid": 75, "votes_rejected": 3, "turnout": 74.29, "avg_age": 64.7, "chinese_pct": 0, "malay_pct": 100, "indian_pct": 0, "cand_votes": {"K5KRZ": 52, "VVDYK": 23}}, {"dm": "126/01/07 Kampong Seperi", "pm": "SK Sepri Tengah", "saluran": 2, "voters_total": 289, "ballots_issued": 222, "votes_valid": 222, "votes_rejected": 0, "turnout": 76.82, "avg_age": 38.4, "chinese_pct": 0.3, "malay_pct": 95.5, "indian_pct": 0.7, "cand_votes": {"K5KRZ": 164, "VVDYK": 58}}, {"dm": "126/01/08 Petaling", "pm": "SJK (C) Kg. Baru Petaling", "saluran": 1, "voters_total": 450, "ballots_issued": 296, "votes_valid": 281, "votes_rejected": 15, "turnout": 65.78, "avg_age": 73.8, "chinese_pct": 70.2, "malay_pct": 26, "indian_pct": 3.6, "cand_votes": {"K5KRZ": 56, "VVDYK": 225}}, {"dm": "126/01/08 Petaling", "pm": "SJK (C) Kg. Baru Petaling", "saluran": 2, "voters_total": 450, "ballots_issued": 353, "votes_valid": 348, "votes_rejected": 5, "turnout": 78.44, "avg_age": 62.4, "chinese_pct": 61.3, "malay_pct": 35.8, "indian_pct": 2.9, "cand_votes": {"K5KRZ": 101, "VVDYK": 247}}, {"dm": "126/01/08 Petaling", "pm": "SJK (C) Kg. Baru Petaling", "saluran": 3, "voters_total": 711, "ballots_issued": 483, "votes_valid": 483, "votes_rejected": 0, "turnout": 67.93, "avg_age": 48.2, "chinese_pct": 55.4, "malay_pct": 42.2, "indian_pct": 2.1, "cand_votes": {"K5KRZ": 175, "VVDYK": 308}}, {"dm": "126/01/08 Petaling", "pm": "SJK (C) Kg. Baru Petaling", "saluran": 4, "voters_total": 711, "ballots_issued": 473, "votes_valid": 473, "votes_rejected": 0, "turnout": 66.53, "avg_age": 29.3, "chinese_pct": 38.1, "malay_pct": 58.5, "indian_pct": 2.1, "cand_votes": {"K5KRZ": 238, "VVDYK": 235}}, {"dm": "126/01/09 Kampong Gagu", "pm": "Dewan Orang Ramai Kampung Gagu", "saluran": 1, "voters_total": 523, "ballots_issued": 381, "votes_valid": 380, "votes_rejected": 1, "turnout": 72.85, "avg_age": 45.9, "chinese_pct": 0, "malay_pct": 90.1, "indian_pct": 0.2, "cand_votes": {"K5KRZ": 282, "VVDYK": 98}}, {"dm": "126/01/UP Undi Pos", "pm": "Undi Pos", "saluran": 1, "voters_total": 0, "ballots_issued": 115, "votes_valid": 93, "votes_rejected": 8, "turnout": null, "avg_age": 22.5, "chinese_pct": 50, "malay_pct": 50, "indian_pct": 0, "cand_votes": {"K5KRZ": 64, "VVDYK": 29}}]}, "se16": {"stats": {"date": "2026-08-01", "voters_total": 14422, "ballots_issued": 10919, "ballots_not_returned": 11, "votes_rejected": 144, "votes_valid": 10764, "majority": 688, "n_candidates": 2, "voter_turnout": 75.71071973374012, "majority_perc": 6.391675956893349, "votes_rejected_perc": 1.3201320132013201}, "cands": [{"ballot_order": 1, "uid": "60CQT", "name": "Siow Kong Choon", "sex": "M", "ethnicity": "Chinese", "age": 38, "party": "MCA", "party_uid": "003-MCA", "coalition": "BN", "coalition_uid": "001-BN", "votes": 5726, "votes_perc": 53.19583797844667, "rank": 1, "result": "won"}, {"ballot_order": 2, "uid": "VVDYK", "name": "Anthony Loke Siew Fook", "sex": "M", "ethnicity": "Chinese", "age": 49, "party": "DAP", "party_uid": "021-DAP", "coalition": "PH", "coalition_uid": "007-PH", "votes": 5038, "votes_perc": 46.804162021553324, "rank": 2, "result": "lost"}], "demo": {"voters_total": 14422, "male": 7406, "female": 7016, "ages": [["18-20", 510], ["21-29", 2108], ["30-39", 2689], ["40-49", 2807], ["50-59", 2290], ["60-69", 2072], ["70-79", 1361], ["80-89", 475], ["90+", 110]], "ethnic": {"malay": 6889, "chinese": 6140, "indian": 291, "orang_asli": 907, "other": 165}, "votertype": {"regular": 14393, "early": 29, "postal": 0}}, "dm": [{"dm": "126/01/00 Undi Awal", "num_saluran": 1, "voters": 29, "issued": 28, "valid": 27, "rejected": 1, "cand_votes": {"60CQT": 20, "VVDYK": 7}, "turnout": 96.55}, {"dm": "126/01/01 Kampong Sungai Buloh", "num_saluran": 2, "voters": 1010, "issued": 791, "valid": 781, "rejected": 10, "cand_votes": {"60CQT": 546, "VVDYK": 235}, "turnout": 78.32}, {"dm": "126/01/02 Durian Tipus", "num_saluran": 2, "voters": 783, "issued": 558, "valid": 549, "rejected": 9, "cand_votes": {"60CQT": 334, "VVDYK": 215}, "turnout": 71.26}, {"dm": "126/01/03 Simpang Durian", "num_saluran": 4, "voters": 2147, "issued": 1474, "valid": 1464, "rejected": 10, "cand_votes": {"60CQT": 898, "VVDYK": 566}, "turnout": 68.65}, {"dm": "126/01/04 Kampong Chennah", "num_saluran": 4, "voters": 1803, "issued": 1396, "valid": 1351, "rejected": 45, "cand_votes": {"60CQT": 993, "VVDYK": 358}, "turnout": 77.43}, {"dm": "126/01/05 Pekan Titi", "num_saluran": 7, "voters": 3981, "issued": 2971, "valid": 2954, "rejected": 16, "cand_votes": {"60CQT": 779, "VVDYK": 2175}, "turnout": 74.63}, {"dm": "126/01/06 Sungai Muntoh", "num_saluran": 3, "voters": 1456, "issued": 1099, "valid": 1089, "rejected": 10, "cand_votes": {"60CQT": 643, "VVDYK": 446}, "turnout": 75.48}, {"dm": "126/01/07 Kampong Seperi", "num_saluran": 1, "voters": 387, "issued": 320, "valid": 314, "rejected": 6, "cand_votes": {"60CQT": 277, "VVDYK": 37}, "turnout": 82.69}, {"dm": "126/01/08 Petaling", "num_saluran": 4, "voters": 2301, "issued": 1739, "valid": 1710, "rejected": 29, "cand_votes": {"60CQT": 817, "VVDYK": 893}, "turnout": 75.58}, {"dm": "126/01/09 Kampong Gagu", "num_saluran": 2, "voters": 525, "issued": 418, "valid": 413, "rejected": 5, "cand_votes": {"60CQT": 331, "VVDYK": 82}, "turnout": 79.62}, {"dm": "126/01/UP Undi Pos", "num_saluran": 1, "voters": 0, "issued": 125, "valid": 112, "rejected": 3, "cand_votes": {"60CQT": 88, "VVDYK": 24}, "turnout": null}], "saluran": [{"dm": "126/01/00 Undi Awal", "pm": "Khemah A, Ibu Pejabat Polis Daerah Jelebu", "saluran": 1, "voters_total": 29, "ballots_issued": 28, "votes_valid": 27, "votes_rejected": 1, "turnout": 96.55, "avg_age": 37.3, "chinese_pct": 0, "malay_pct": 86.2, "indian_pct": 0, "cand_votes": {"60CQT": 20, "VVDYK": 7}}, {"dm": "126/01/01 Kampong Sungai Buloh", "pm": "SK Sungai Buloh", "saluran": 1, "voters_total": 450, "ballots_issued": 363, "votes_valid": 362, "votes_rejected": 1, "turnout": 80.67, "avg_age": 60.3, "chinese_pct": 0.2, "malay_pct": 99.3, "indian_pct": 0, "cand_votes": {"60CQT": 238, "VVDYK": 124}}, {"dm": "126/01/01 Kampong Sungai Buloh", "pm": "SK Sungai Buloh", "saluran": 2, "voters_total": 560, "ballots_issued": 428, "votes_valid": 419, "votes_rejected": 9, "turnout": 76.43, "avg_age": 31.4, "chinese_pct": 0, "malay_pct": 99.3, "indian_pct": 0, "cand_votes": {"60CQT": 308, "VVDYK": 111}}, {"dm": "126/01/02 Durian Tipus", "pm": "SK Durian Tipus", "saluran": 1, "voters_total": 300, "ballots_issued": 219, "votes_valid": 215, "votes_rejected": 4, "turnout": 73.0, "avg_age": 69.8, "chinese_pct": 58.3, "malay_pct": 31, "indian_pct": 4, "cand_votes": {"60CQT": 96, "VVDYK": 119}}, {"dm": "126/01/02 Durian Tipus", "pm": "SK Durian Tipus", "saluran": 2, "voters_total": 483, "ballots_issued": 339, "votes_valid": 334, "votes_rejected": 5, "turnout": 70.19, "avg_age": 35.8, "chinese_pct": 20.5, "malay_pct": 41.6, "indian_pct": 2.7, "cand_votes": {"60CQT": 238, "VVDYK": 96}}, {"dm": "126/01/03 Simpang Durian", "pm": "SMK Teriang Hilir", "saluran": 1, "voters_total": 450, "ballots_issued": 341, "votes_valid": 337, "votes_rejected": 4, "turnout": 75.78, "avg_age": 67.4, "chinese_pct": 25.8, "malay_pct": 67.3, "indian_pct": 6, "cand_votes": {"60CQT": 207, "VVDYK": 130}}, {"dm": "126/01/03 Simpang Durian", "pm": "SMK Teriang Hilir", "saluran": 2, "voters_total": 450, "ballots_issued": 312, "votes_valid": 308, "votes_rejected": 4, "turnout": 69.33, "avg_age": 53.8, "chinese_pct": 31.8, "malay_pct": 60.7, "indian_pct": 5.8, "cand_votes": {"60CQT": 175, "VVDYK": 133}}, {"dm": "126/01/03 Simpang Durian", "pm": "SMK Teriang Hilir", "saluran": 3, "voters_total": 623, "ballots_issued": 416, "votes_valid": 415, "votes_rejected": 1, "turnout": 66.77, "avg_age": 40.2, "chinese_pct": 28.4, "malay_pct": 61.8, "indian_pct": 6.4, "cand_votes": {"60CQT": 250, "VVDYK": 165}}, {"dm": "126/01/03 Simpang Durian", "pm": "SMK Teriang Hilir", "saluran": 4, "voters_total": 624, "ballots_issued": 405, "votes_valid": 404, "votes_rejected": 1, "turnout": 64.9, "avg_age": 26.1, "chinese_pct": 20.2, "malay_pct": 67.5, "indian_pct": 5.4, "cand_votes": {"60CQT": 266, "VVDYK": 138}}, {"dm": "126/01/04 Kampong Chennah", "pm": "Balai Raya Kampung Orang Asli Tohor", "saluran": 1, "voters_total": 477, "ballots_issued": 413, "votes_valid": 400, "votes_rejected": 13, "turnout": 86.58, "avg_age": 37.2, "chinese_pct": 0.4, "malay_pct": 9, "indian_pct": 0.4, "cand_votes": {"60CQT": 266, "VVDYK": 134}}, {"dm": "126/01/04 Kampong Chennah", "pm": "SK Datuk Undang Abdullah", "saluran": 1, "voters_total": 400, "ballots_issued": 312, "votes_valid": 287, "votes_rejected": 25, "turnout": 78.0, "avg_age": 64.2, "chinese_pct": 34, "malay_pct": 54.5, "indian_pct": 0.5, "cand_votes": {"60CQT": 171, "VVDYK": 116}}, {"dm": "126/01/04 Kampong Chennah", "pm": "SK Datuk Undang Abdullah", "saluran": 2, "voters_total": 463, "ballots_issued": 315, "votes_valid": 309, "votes_rejected": 6, "turnout": 68.03, "avg_age": 44.8, "chinese_pct": 13.8, "malay_pct": 64.8, "indian_pct": 0.4, "cand_votes": {"60CQT": 248, "VVDYK": 61}}, {"dm": "126/01/04 Kampong Chennah", "pm": "SK Datuk Undang Abdullah", "saluran": 3, "voters_total": 463, "ballots_issued": 356, "votes_valid": 355, "votes_rejected": 1, "turnout": 76.89, "avg_age": 27.5, "chinese_pct": 9.1, "malay_pct": 55.9, "indian_pct": 0.2, "cand_votes": {"60CQT": 308, "VVDYK": 47}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 1, "voters_total": 450, "ballots_issued": 330, "votes_valid": 325, "votes_rejected": 4, "turnout": 73.33, "avg_age": 75.8, "chinese_pct": 89.1, "malay_pct": 9.1, "indian_pct": 1.6, "cand_votes": {"60CQT": 76, "VVDYK": 249}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 2, "voters_total": 450, "ballots_issued": 375, "votes_valid": 374, "votes_rejected": 1, "turnout": 83.33, "avg_age": 70.7, "chinese_pct": 91.3, "malay_pct": 8.2, "indian_pct": 0.4, "cand_votes": {"60CQT": 67, "VVDYK": 307}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 3, "voters_total": 450, "ballots_issued": 358, "votes_valid": 355, "votes_rejected": 3, "turnout": 79.56, "avg_age": 62.9, "chinese_pct": 90.4, "malay_pct": 8.7, "indian_pct": 0.9, "cand_votes": {"60CQT": 63, "VVDYK": 292}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 4, "voters_total": 657, "ballots_issued": 464, "votes_valid": 460, "votes_rejected": 4, "turnout": 70.62, "avg_age": 54.9, "chinese_pct": 84.8, "malay_pct": 13.5, "indian_pct": 1.1, "cand_votes": {"60CQT": 113, "VVDYK": 347}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 5, "voters_total": 657, "ballots_issued": 475, "votes_valid": 474, "votes_rejected": 1, "turnout": 72.3, "avg_age": 45.9, "chinese_pct": 76.3, "malay_pct": 20.7, "indian_pct": 2.6, "cand_votes": {"60CQT": 141, "VVDYK": 333}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 6, "voters_total": 657, "ballots_issued": 476, "votes_valid": 475, "votes_rejected": 1, "turnout": 72.45, "avg_age": 37.7, "chinese_pct": 72.8, "malay_pct": 24.4, "indian_pct": 2.3, "cand_votes": {"60CQT": 150, "VVDYK": 325}}, {"dm": "126/01/05 Pekan Titi", "pm": "SJK (C) Chun Yin", "saluran": 7, "voters_total": 660, "ballots_issued": 493, "votes_valid": 491, "votes_rejected": 2, "turnout": 74.7, "avg_age": 26.1, "chinese_pct": 75.3, "malay_pct": 22.3, "indian_pct": 1.7, "cand_votes": {"60CQT": 169, "VVDYK": 322}}, {"dm": "126/01/06 Sungai Muntoh", "pm": "SJK (C) Kg. Baru Sungai Muntoh", "saluran": 1, "voters_total": 450, "ballots_issued": 369, "votes_valid": 366, "votes_rejected": 3, "turnout": 82.0, "avg_age": 69.4, "chinese_pct": 59.1, "malay_pct": 39.3, "indian_pct": 1.6, "cand_votes": {"60CQT": 169, "VVDYK": 197}}, {"dm": "126/01/06 Sungai Muntoh", "pm": "SJK (C) Kg. Baru Sungai Muntoh", "saluran": 2, "voters_total": 450, "ballots_issued": 331, "votes_valid": 327, "votes_rejected": 4, "turnout": 73.56, "avg_age": 48.4, "chinese_pct": 49.1, "malay_pct": 49.6, "indian_pct": 0.4, "cand_votes": {"60CQT": 172, "VVDYK": 155}}, {"dm": "126/01/06 Sungai Muntoh", "pm": "SJK (C) Kg. Baru Sungai Muntoh", "saluran": 3, "voters_total": 556, "ballots_issued": 399, "votes_valid": 396, "votes_rejected": 3, "turnout": 71.76, "avg_age": 31.5, "chinese_pct": 22.7, "malay_pct": 76.1, "indian_pct": 0.5, "cand_votes": {"60CQT": 302, "VVDYK": 94}}, {"dm": "126/01/07 Kampong Seperi", "pm": "Balai Raya Kampung Seperi Jelebu", "saluran": 1, "voters_total": 387, "ballots_issued": 320, "votes_valid": 314, "votes_rejected": 6, "turnout": 82.69, "avg_age": 46.4, "chinese_pct": 0.3, "malay_pct": 96.6, "indian_pct": 0.5, "cand_votes": {"60CQT": 277, "VVDYK": 37}}, {"dm": "126/01/08 Petaling", "pm": "SJK (C) Kg. Baru Petaling", "saluran": 1, "voters_total": 450, "ballots_issued": 324, "votes_valid": 305, "votes_rejected": 19, "turnout": 72.0, "avg_age": 74.3, "chinese_pct": 68.4, "malay_pct": 28, "indian_pct": 3.3, "cand_votes": {"60CQT": 112, "VVDYK": 193}}, {"dm": "126/01/08 Petaling", "pm": "SJK (C) Kg. Baru Petaling", "saluran": 2, "voters_total": 450, "ballots_issued": 356, "votes_valid": 351, "votes_rejected": 5, "turnout": 79.11, "avg_age": 64, "chinese_pct": 60, "malay_pct": 37.1, "indian_pct": 2.9, "cand_votes": {"60CQT": 145, "VVDYK": 206}}, {"dm": "126/01/08 Petaling", "pm": "SJK (C) Kg. Baru Petaling", "saluran": 3, "voters_total": 700, "ballots_issued": 531, "votes_valid": 529, "votes_rejected": 2, "turnout": 75.86, "avg_age": 49.1, "chinese_pct": 52.7, "malay_pct": 44.9, "indian_pct": 1.7, "cand_votes": {"60CQT": 241, "VVDYK": 288}}, {"dm": "126/01/08 Petaling", "pm": "SJK (C) Kg. Baru Petaling", "saluran": 4, "voters_total": 701, "ballots_issued": 528, "votes_valid": 525, "votes_rejected": 3, "turnout": 75.32, "avg_age": 29.4, "chinese_pct": 35.1, "malay_pct": 62.1, "indian_pct": 2, "cand_votes": {"60CQT": 319, "VVDYK": 206}}, {"dm": "126/01/09 Kampong Gagu", "pm": "Balai Raya Kampung Gagu", "saluran": 1, "voters_total": 250, "ballots_issued": 193, "votes_valid": 191, "votes_rejected": 2, "turnout": 77.2, "avg_age": 63, "chinese_pct": 0, "malay_pct": 95.2, "indian_pct": 0.4, "cand_votes": {"60CQT": 157, "VVDYK": 34}}, {"dm": "126/01/09 Kampong Gagu", "pm": "Balai Raya Kampung Gagu", "saluran": 2, "voters_total": 275, "ballots_issued": 225, "votes_valid": 222, "votes_rejected": 3, "turnout": 81.82, "avg_age": 32.6, "chinese_pct": 0, "malay_pct": 86.9, "indian_pct": 0, "cand_votes": {"60CQT": 174, "VVDYK": 48}}, {"dm": "126/01/UP Undi Pos", "pm": "Undi Pos", "saluran": 1, "voters_total": 0, "ballots_issued": 125, "votes_valid": 112, "votes_rejected": 3, "turnout": null, "avg_age": null, "chinese_pct": null, "malay_pct": null, "indian_pct": null, "cand_votes": {"60CQT": 88, "VVDYK": 24}}]}, "prev": null, "next": {"code": "N02", "seat": "N.02 Pertang"}};</script>
+  <script src="../assets/common.js"></script>
+  <script src="../assets/seat.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N.17 Senaling — Negeri Sembilan SE-15 &amp; SE-16 Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <a class="back-link" href="../index.html">← <span data-i18n="back_to_map">State Map &amp; Index</span></a>
+        <div class="brand" data-i18n="brand_seat">ELECTIONDATA.MY · NEGERI SEMBILAN</div>
+      </div>
+      <div class="controls">
+        <div class="seg-group" aria-label="Language">
+          <button class="seg-btn active" data-lang-btn="en">EN</button>
+          <button class="seg-btn" data-lang-btn="zh">中文</button>
+        </div>
+        <div class="seg-group" aria-label="Font size">
+          <button class="seg-btn" data-font-btn="14">A-</button>
+          <button class="seg-btn active" data-font-btn="16">A</button>
+          <button class="seg-btn" data-font-btn="18">A+</button>
+          <button class="seg-btn" data-font-btn="20">A++</button>
+        </div>
+        <div class="seg-group" aria-label="Theme">
+          <button class="seg-btn active" data-theme-btn="light" data-i18n="light">Light</button>
+          <button class="seg-btn" data-theme-btn="dark" data-i18n="dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="masthead animate-in">
+      <div class="masthead-main">
+        <div class="dateline" id="seat-dateline">NEGERI SEMBILAN</div>
+        <h1 id="seat-title">N.17 Senaling</h1>
+        <p class="subtitle" id="seat-subtitle"></p>
+      </div>
+      <div class="election-switcher">
+        <span class="switcher-label" data-i18n="election_view">Election View</span>
+        <div class="seg-group">
+          <button class="seg-btn active" data-election-btn="se16" data-i18n="se16_label">SE-16 (2026)</button>
+          <button class="seg-btn" data-election-btn="se15" data-i18n="se15_label">SE-15 (2023)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi-card animate-in stagger-1">
+        <div class="kpi-label" data-i18n="winner_label">Winner</div>
+        <div class="kpi-value" id="kpi-win-name">—</div>
+        <div class="kpi-sub mono" id="kpi-win-sub">—</div>
+      </div>
+      <div class="kpi-card animate-in stagger-2">
+        <div class="kpi-label" data-i18n="runner_label">Runner-up</div>
+        <div class="kpi-value" id="kpi-run-name">—</div>
+        <div class="kpi-sub mono" id="kpi-run-sub">—</div>
+      </div>
+      <div class="kpi-card animate-in stagger-3">
+        <div class="kpi-label" data-i18n="majority_turnout_label">Majority &amp; Turnout</div>
+        <div class="kpi-value mono" id="kpi-maj-val">—</div>
+        <div class="kpi-sub mono" id="kpi-maj-sub">—</div>
+      </div>
+      <div class="kpi-card animate-in stagger-4">
+        <div class="kpi-label" data-i18n="swing_label">Turnout &amp; Swing vs Prior</div>
+        <div class="kpi-value" id="kpi-swing-val">—</div>
+        <div class="kpi-sub mono" id="kpi-swing-sub">—</div>
+      </div>
+    </section>
+
+    <section class="insights reveal">
+      <h2 data-i18n="seat_insights_title">Key Findings</h2>
+      <ul id="insights-list"></ul>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 data-i18n="s_demo_title">1. Electorate Profile &amp; SE-15 vs SE-16 Comparison</h2>
+        <span class="section-tag" id="demo-voters-tag">—</span>
+      </div>
+      <div class="two-col" style="margin-bottom:1.25rem">
+        <div class="panel">
+          <h3 class="panel-title" data-i18n="s_ethnic_title">Ethnic &amp; Gender Profile</h3>
+          <div id="demo-ethnic-bars"></div>
+          <h3 class="panel-title" style="margin-top:1.25rem" data-i18n="s_age_title">Age Distribution</h3>
+          <div class="chart-wrap" id="demo-age-chart"></div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title" data-i18n="s_hist_title">Contest Comparison: SE-15 (2023) vs SE-16 (2026)</h3>
+          <div class="table-wrap" style="margin-bottom:1.15rem">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="col_metric">Metric</th>
+                  <th class="num">SE-15 (2023)</th>
+                  <th class="num">SE-16 (2026)</th>
+                </tr>
+              </thead>
+              <tbody id="seat-compare-body"></tbody>
+            </table>
+          </div>
+          <h3 class="panel-title" data-i18n="s_cands_title">Candidate Results</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="col_cand">Candidate</th>
+                  <th data-i18n="col_party">Party</th>
+                  <th class="num" data-i18n="col_votes">Votes</th>
+                  <th class="num">%</th>
+                  <th data-i18n="col_swing">Status</th>
+                </tr>
+              </thead>
+              <tbody id="cands-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 data-i18n="s_dm_title">2. Polling District (DM) Breakdown</h2>
+        <span class="section-tag" id="dm-count-tag">—</span>
+      </div>
+      <div class="panel" style="margin-bottom:1.25rem">
+        <div class="chart-legend" id="dm-legend"></div>
+        <div id="dm-bars"></div>
+      </div>
+      <div class="table-wrap">
+        <table id="dm-table">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 data-i18n="s_sal_title">3. Saluran (Voting Stream) Deep Dive</h2>
+        <span class="section-tag" id="sal-count-tag">—</span>
+      </div>
+      <div class="panel" style="margin-bottom:1.25rem">
+        <h3 class="panel-title" data-i18n="s_sal_chart_title">Generational Pattern: Saluran 1 (Oldest) to Youngest Streams</h3>
+        <div class="chart-legend" id="sal-legend"></div>
+        <div class="chart-wrap" id="saluran-trend-chart"></div>
+      </div>
+      <div class="filter-bar">
+        <select id="sal-dm-filter" class="filter-select"></select>
+        <select id="sal-num-filter" class="filter-select"></select>
+        <input type="text" id="sal-search" class="filter-input" data-i18n-placeholder="search_pm_ph" placeholder="Search polling centre (PM)..." />
+      </div>
+      <div class="table-wrap">
+        <table id="saluran-table">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <nav class="seat-nav">
+      <a class="seat-nav-btn" href="N16.html">← N.16 Seri Menanti</a>
+      <a class="seat-nav-btn" href="../index.html" data-i18n="back_to_map">State Map &amp; Index</a>
+      <a class="seat-nav-btn" href="N18.html">N.18 Pilah →</a>
+    </nav>
+
+    <footer>
+      <div data-i18n="footer_src">
+        Source: ElectionData.MY (SE-15 2023-08-12 &amp; SE-16 2026-08-01).
+      </div>
+    </footer>
+  </main>
+
+  <script>window.SEAT_DATA = {"seat": "N.17 Senaling", "code": "N17", "se15": {"stats": {"date": "2023-08-12", "voters_total": 9886, "ballots_issued": 6852, "ballots_not_returned": 13, "votes_rejected": 53, "votes_valid": 6786, "majority": 662, "n_candidates": 2, "voter_turnout": 69.31013554521546, "majority_perc": 9.755378720895962, "votes_rejected_perc": 0.7749671004532827}, "cands": [{"ballot_order": 1, "uid": "B85PA", "name": "Ismail bin Lasim", "sex": "M", "ethnicity": "Malay", "age": 64, "party": "UMNO", "party_uid": "001-UMNO", "coalition": "BN", "coalition_uid": "001-BN", "votes": 3724, "votes_perc": 54.87768936044798, "rank": 1, "result": "won"}, {"ballot_order": 2, "uid": "GW121", "name": "Amrina binti Mohd Khalid", "sex": "F", "ethnicity": "Malay", "age": 52, "party": "BERSATU", "party_uid": "107-BERSATU", "coalition": "PN", "coalition_uid": "011-PN", "votes": 3062, "votes_perc": 45.12231063955202, "rank": 2, "result": "lost"}], "demo": {"voters_total": 9886, "male": 4930, "female": 4956, "ages": [["18-20", 334], ["21-29", 1475], ["30-39", 2184], ["40-49", 1883], ["50-59", 1235], ["60-69", 1510], ["70-79", 831], ["80-89", 362], ["90+", 72]], "ethnic": {"malay": 7921, "chinese": 1534, "indian": 357, "orang_asli": 6, "other": 54}, "votertype": {"regular": 9883, "early": 0, "postal": 3}}, "dm": [{"dm": "129/17/01 Temaris", "num_saluran": 2, "voters": 405, "issued": 297, "valid": 293, "rejected": 4, "cand_votes": {"B85PA": 179, "GW121": 114}, "turnout": 73.33}, {"dm": "129/17/02 FELDA Kepis", "num_saluran": 6, "voters": 2015, "issued": 1450, "valid": 1443, "rejected": 7, "cand_votes": {"B85PA": 611, "GW121": 832}, "turnout": 71.96}, {"dm": "129/17/03 Rembang Panas", "num_saluran": 3, "voters": 1081, "issued": 759, "valid": 752, "rejected": 7, "cand_votes": {"B85PA": 308, "GW121": 444}, "turnout": 70.21}, {"dm": "129/17/04 Kampong Sungai Dua", "num_saluran": 3, "voters": 1335, "issued": 965, "valid": 964, "rejected": 1, "cand_votes": {"B85PA": 438, "GW121": 526}, "turnout": 72.28}, {"dm": "129/17/05 Kampong Kuala Dioh", "num_saluran": 5, "voters": 1563, "issued": 1004, "valid": 997, "rejected": 7, "cand_votes": {"B85PA": 630, "GW121": 367}, "turnout": 64.24}, {"dm": "129/17/06 Sawah Lebar", "num_saluran": 2, "voters": 389, "issued": 263, "valid": 259, "rejected": 4, "cand_votes": {"B85PA": 143, "GW121": 116}, "turnout": 67.61}, {"dm": "129/17/07 Kampong Dioh", "num_saluran": 5, "voters": 1227, "issued": 755, "valid": 750, "rejected": 5, "cand_votes": {"B85PA": 530, "GW121": 220}, "turnout": 61.53}, {"dm": "129/17/08 Tebat Kering", "num_saluran": 2, "voters": 479, "issued": 312, "valid": 312, "rejected": 0, "cand_votes": {"B85PA": 230, "GW121": 82}, "turnout": 65.14}, {"dm": "129/17/09 Senaling", "num_saluran": 5, "voters": 1389, "issued": 898, "valid": 892, "rejected": 6, "cand_votes": {"B85PA": 590, "GW121": 302}, "turnout": 64.65}, {"dm": "129/17/UP Undi Pos", "num_saluran": 1, "voters": 0, "issued": 149, "valid": 124, "rejected": 12, "cand_votes": {"B85PA": 65, "GW121": 59}, "turnout": null}], "saluran": [{"dm": "129/17/01 Temaris", "pm": "Balai Raya Kampung Temeris", "saluran": 1, "voters_total": 100, "ballots_issued": 70, "votes_valid": 68, "votes_rejected": 2, "turnout": 70.0, "avg_age": 69.7, "chinese_pct": 15, "malay_pct": 62, "indian_pct": 22, "cand_votes": {"B85PA": 49, "GW121": 19}}, {"dm": "129/17/01 Temaris", "pm": "Balai Raya Kampung Temeris", "saluran": 2, "voters_total": 305, "ballots_issued": 227, "votes_valid": 225, "votes_rejected": 2, "turnout": 74.43, "avg_age": 39, "chinese_pct": 1.3, "malay_pct": 86.9, "indian_pct": 8.2, "cand_votes": {"B85PA": 130, "GW121": 95}}, {"dm": "129/17/02 FELDA Kepis", "pm": "SK (FELDA) Kepis", "saluran": 1, "voters_total": 250, "ballots_issued": 197, "votes_valid": 194, "votes_rejected": 3, "turnout": 78.8, "avg_age": 67.2, "chinese_pct": 0, "malay_pct": 98.8, "indian_pct": 0.8, "cand_votes": {"B85PA": 120, "GW121": 74}}, {"dm": "129/17/02 FELDA Kepis", "pm": "SK (FELDA) Kepis", "saluran": 2, "voters_total": 250, "ballots_issued": 222, "votes_valid": 220, "votes_rejected": 2, "turnout": 88.8, "avg_age": 65, "chinese_pct": 0, "malay_pct": 99.2, "indian_pct": 0.4, "cand_votes": {"B85PA": 130, "GW121": 90}}, {"dm": "129/17/02 FELDA Kepis", "pm": "SK (FELDA) Kepis", "saluran": 3, "voters_total": 378, "ballots_issued": 250, "votes_valid": 250, "votes_rejected": 0, "turnout": 66.14, "avg_age": 46.7, "chinese_pct": 0, "malay_pct": 99.7, "indian_pct": 0.3, "cand_votes": {"B85PA": 94, "GW121": 156}}, {"dm": "129/17/02 FELDA Kepis", "pm": "SK (FELDA) Kepis", "saluran": 4, "voters_total": 379, "ballots_issued": 270, "votes_valid": 269, "votes_rejected": 1, "turnout": 71.24, "avg_age": 39.9, "chinese_pct": 0, "malay_pct": 99.2, "indian_pct": 0.8, "cand_votes": {"B85PA": 86, "GW121": 183}}, {"dm": "129/17/02 FELDA Kepis", "pm": "SK (FELDA) Kepis", "saluran": 5, "voters_total": 379, "ballots_issued": 248, "votes_valid": 247, "votes_rejected": 1, "turnout": 65.44, "avg_age": 34.5, "chinese_pct": 0, "malay_pct": 98.9, "indian_pct": 0.3, "cand_votes": {"B85PA": 86, "GW121": 161}}, {"dm": "129/17/02 FELDA Kepis", "pm": "SK (FELDA) Kepis", "saluran": 6, "voters_total": 379, "ballots_issued": 263, "votes_valid": 263, "votes_rejected": 0, "turnout": 69.39, "avg_age": 25, "chinese_pct": 0, "malay_pct": 98.9, "indian_pct": 0.3, "cand_votes": {"B85PA": 95, "GW121": 168}}, {"dm": "129/17/03 Rembang Panas", "pm": "SK Rembang Panas", "saluran": 1, "voters_total": 321, "ballots_issued": 226, "votes_valid": 222, "votes_rejected": 4, "turnout": 70.4, "avg_age": 69, "chinese_pct": 0.3, "malay_pct": 99.1, "indian_pct": 0.3, "cand_votes": {"B85PA": 119, "GW121": 103}}, {"dm": "129/17/03 Rembang Panas", "pm": "SK Rembang Panas", "saluran": 2, "voters_total": 380, "ballots_issued": 274, "votes_valid": 272, "votes_rejected": 2, "turnout": 72.11, "avg_age": 49, "chinese_pct": 0, "malay_pct": 99.5, "indian_pct": 0.5, "cand_votes": {"B85PA": 99, "GW121": 173}}, {"dm": "129/17/03 Rembang Panas", "pm": "SK Rembang Panas", "saluran": 3, "voters_total": 380, "ballots_issued": 259, "votes_valid": 258, "votes_rejected": 1, "turnout": 68.16, "avg_age": 29.9, "chinese_pct": 0, "malay_pct": 97.6, "indian_pct": 0.3, "cand_votes": {"B85PA": 90, "GW121": 168}}, {"dm": "129/17/04 Kampong Sungai Dua", "pm": "SK Sungai Dua", "saluran": 1, "voters_total": 315, "ballots_issued": 222, "votes_valid": 222, "votes_rejected": 0, "turnout": 70.48, "avg_age": 68.4, "chinese_pct": 0.3, "malay_pct": 99.4, "indian_pct": 0, "cand_votes": {"B85PA": 130, "GW121": 92}}, {"dm": "129/17/04 Kampong Sungai Dua", "pm": "SK Sungai Dua", "saluran": 2, "voters_total": 510, "ballots_issued": 375, "votes_valid": 374, "votes_rejected": 1, "turnout": 73.53, "avg_age": 48.3, "chinese_pct": 0.2, "malay_pct": 99.4, "indian_pct": 0.2, "cand_votes": {"B85PA": 159, "GW121": 215}}, {"dm": "129/17/04 Kampong Sungai Dua", "pm": "SK Sungai Dua", "saluran": 3, "voters_total": 510, "ballots_issued": 368, "votes_valid": 368, "votes_rejected": 0, "turnout": 72.16, "avg_age": 28.3, "chinese_pct": 0.2, "malay_pct": 98.4, "indian_pct": 0.2, "cand_votes": {"B85PA": 149, "GW121": 219}}, {"dm": "129/17/05 Kampong Kuala Dioh", "pm": "Kolej Matrikulasi Negeri Sembilan", "saluran": 1, "voters_total": 252, "ballots_issued": 136, "votes_valid": 135, "votes_rejected": 1, "turnout": 53.97, "avg_age": 74.6, "chinese_pct": 48, "malay_pct": 52, "indian_pct": 0, "cand_votes": {"B85PA": 109, "GW121": 26}}, {"dm": "129/17/05 Kampong Kuala Dioh", "pm": "Kolej Matrikulasi Negeri Sembilan", "saluran": 2, "voters_total": 252, "ballots_issued": 195, "votes_valid": 194, "votes_rejected": 1, "turnout": 77.38, "avg_age": 64.5, "chinese_pct": 48, "malay_pct": 50.8, "indian_pct": 1.2, "cand_votes": {"B85PA": 154, "GW121": 40}}, {"dm": "129/17/05 Kampong Kuala Dioh", "pm": "Kolej Matrikulasi Negeri Sembilan", "saluran": 3, "voters_total": 353, "ballots_issued": 251, "votes_valid": 251, "votes_rejected": 0, "turnout": 71.1, "avg_age": 51.2, "chinese_pct": 24.4, "malay_pct": 72.2, "indian_pct": 2.5, "cand_votes": {"B85PA": 151, "GW121": 100}}, {"dm": "129/17/05 Kampong Kuala Dioh", "pm": "Kolej Matrikulasi Negeri Sembilan", "saluran": 4, "voters_total": 353, "ballots_issued": 214, "votes_valid": 213, "votes_rejected": 1, "turnout": 60.62, "avg_age": 36.1, "chinese_pct": 15.6, "malay_pct": 79.9, "indian_pct": 4.2, "cand_votes": {"B85PA": 112, "GW121": 101}}, {"dm": "129/17/05 Kampong Kuala Dioh", "pm": "Kolej Matrikulasi Negeri Sembilan", "saluran": 5, "voters_total": 353, "ballots_issued": 208, "votes_valid": 204, "votes_rejected": 4, "turnout": 58.92, "avg_age": 24.8, "chinese_pct": 9.1, "malay_pct": 83.3, "indian_pct": 4.5, "cand_votes": {"B85PA": 104, "GW121": 100}}, {"dm": "129/17/06 Sawah Lebar", "pm": "Dewan Minda Kampung Sawah Lebar", "saluran": 1, "voters_total": 157, "ballots_issued": 102, "votes_valid": 99, "votes_rejected": 3, "turnout": 64.97, "avg_age": 69.3, "chinese_pct": 32.5, "malay_pct": 59.2, "indian_pct": 7.6, "cand_votes": {"B85PA": 75, "GW121": 24}}, {"dm": "129/17/06 Sawah Lebar", "pm": "Dewan Minda Kampung Sawah Lebar", "saluran": 2, "voters_total": 232, "ballots_issued": 161, "votes_valid": 160, "votes_rejected": 1, "turnout": 69.4, "avg_age": 38.4, "chinese_pct": 6, "malay_pct": 89.7, "indian_pct": 3, "cand_votes": {"B85PA": 68, "GW121": 92}}, {"dm": "129/17/07 Kampong Dioh", "pm": "SK Tunku Khurshiah", "saluran": 1, "voters_total": 200, "ballots_issued": 103, "votes_valid": 103, "votes_rejected": 0, "turnout": 51.5, "avg_age": 75.7, "chinese_pct": 66.5, "malay_pct": 27.5, "indian_pct": 6, "cand_votes": {"B85PA": 85, "GW121": 18}}, {"dm": "129/17/07 Kampong Dioh", "pm": "SK Tunku Khurshiah", "saluran": 2, "voters_total": 200, "ballots_issued": 137, "votes_valid": 137, "votes_rejected": 0, "turnout": 68.5, "avg_age": 65.6, "chinese_pct": 54.5, "malay_pct": 38.5, "indian_pct": 6.5, "cand_votes": {"B85PA": 107, "GW121": 30}}, {"dm": "129/17/07 Kampong Dioh", "pm": "SK Tunku Khurshiah", "saluran": 3, "voters_total": 275, "ballots_issued": 188, "votes_valid": 187, "votes_rejected": 1, "turnout": 68.36, "avg_age": 51.8, "chinese_pct": 45.5, "malay_pct": 44.7, "indian_pct": 9.5, "cand_votes": {"B85PA": 134, "GW121": 53}}, {"dm": "129/17/07 Kampong Dioh", "pm": "SK Tunku Khurshiah", "saluran": 4, "voters_total": 276, "ballots_issued": 166, "votes_valid": 164, "votes_rejected": 2, "turnout": 60.14, "avg_age": 38.6, "chinese_pct": 36.6, "malay_pct": 55.1, "indian_pct": 7.6, "cand_votes": {"B85PA": 107, "GW121": 57}}, {"dm": "129/17/07 Kampong Dioh", "pm": "SK Tunku Khurshiah", "saluran": 5, "voters_total": 276, "ballots_issued": 161, "votes_valid": 159, "votes_rejected": 2, "turnout": 58.33, "avg_age": 27, "chinese_pct": 27.9, "malay_pct": 48.6, "indian_pct": 21.7, "cand_votes": {"B85PA": 97, "GW121": 62}}, {"dm": "129/17/08 Tebat Kering", "pm": "SJK (T) Kuala Pilah", "saluran": 1, "voters_total": 180, "ballots_issued": 115, "votes_valid": 115, "votes_rejected": 0, "turnout": 63.89, "avg_age": 69.6, "chinese_pct": 56.1, "malay_pct": 26.7, "indian_pct": 16.7, "cand_votes": {"B85PA": 96, "GW121": 19}}, {"dm": "129/17/08 Tebat Kering", "pm": "SJK (T) Kuala Pilah", "saluran": 2, "voters_total": 299, "ballots_issued": 197, "votes_valid": 197, "votes_rejected": 0, "turnout": 65.89, "avg_age": 39.2, "chinese_pct": 34.8, "malay_pct": 49.8, "indian_pct": 15.4, "cand_votes": {"B85PA": 134, "GW121": 63}}, {"dm": "129/17/09 Senaling", "pm": "SK Senaling", "saluran": 1, "voters_total": 210, "ballots_issued": 128, "votes_valid": 126, "votes_rejected": 2, "turnout": 60.95, "avg_age": 73.7, "chinese_pct": 30.5, "malay_pct": 67.6, "indian_pct": 1.4, "cand_votes": {"B85PA": 98, "GW121": 28}}, {"dm": "129/17/09 Senaling", "pm": "SK Senaling", "saluran": 2, "voters_total": 210, "ballots_issued": 156, "votes_valid": 154, "votes_rejected": 2, "turnout": 74.29, "avg_age": 64.4, "chinese_pct": 32.4, "malay_pct": 66.2, "indian_pct": 1, "cand_votes": {"B85PA": 112, "GW121": 42}}, {"dm": "129/17/09 Senaling", "pm": "SK Senaling", "saluran": 3, "voters_total": 323, "ballots_issued": 217, "votes_valid": 216, "votes_rejected": 1, "turnout": 67.18, "avg_age": 51.9, "chinese_pct": 20.4, "malay_pct": 76.8, "indian_pct": 2.2, "cand_votes": {"B85PA": 148, "GW121": 68}}, {"dm": "129/17/09 Senaling", "pm": "SK Senaling", "saluran": 4, "voters_total": 323, "ballots_issued": 189, "votes_valid": 188, "votes_rejected": 1, "turnout": 58.51, "avg_age": 37.7, "chinese_pct": 17, "malay_pct": 81.7, "indian_pct": 0.9, "cand_votes": {"B85PA": 107, "GW121": 81}}, {"dm": "129/17/09 Senaling", "pm": "SK Senaling", "saluran": 5, "voters_total": 323, "ballots_issued": 208, "votes_valid": 208, "votes_rejected": 0, "turnout": 64.4, "avg_age": 24.7, "chinese_pct": 8.7, "malay_pct": 87.3, "indian_pct": 3.1, "cand_votes": {"B85PA": 125, "GW121": 83}}, {"dm": "129/17/UP Undi Pos", "pm": "Undi Pos", "saluran": 1, "voters_total": 0, "ballots_issued": 149, "votes_valid": 124, "votes_rejected": 12, "turnout": null, "avg_age": 47, "chinese_pct": 0, "malay_pct": 100, "indian_pct": 0, "cand_votes": {"B85PA": 65, "GW121": 59}}]}, "se16": {"stats": {"date": "2026-08-01", "voters_total": 9903, "ballots_issued": 7450, "ballots_not_returned": 8, "votes_rejected": 99, "votes_valid": 7343, "majority": 3157, "n_candidates": 3, "voter_turnout": 75.22972836514188, "majority_perc": 42.99332697807436, "votes_rejected_perc": 1.3302875571083042}, "cands": [{"ballot_order": 1, "uid": "R8YEJ", "name": "Mohamad Qayyum bin Abd Jalil", "sex": "M", "ethnicity": "Malay", "age": 36, "party": "UMNO", "party_uid": "001-UMNO", "coalition": "BN", "coalition_uid": "001-BN", "votes": 5034, "votes_perc": 68.5550864769168, "rank": 1, "result": "won"}, {"ballot_order": 3, "uid": "Z4AK4", "name": "Mohd Hanis bin Mohd Alimin", "sex": "M", "ethnicity": "Malay", "age": 37, "party": "AMANAH", "party_uid": "046-AMANAH", "coalition": "PH", "coalition_uid": "007-PH", "votes": 1877, "votes_perc": 25.561759498842434, "rank": 2, "result": "lost"}, {"ballot_order": 2, "uid": "VPMGV", "name": "Mohd Izaffi bin Istear Khan", "sex": "M", "ethnicity": "Malay", "age": 41, "party": "BERSATU", "party_uid": "107-BERSATU", "coalition": "BERSATU+", "coalition_uid": "016-BERSATU+", "votes": 432, "votes_perc": 5.883154024240773, "rank": 3, "result": "lost_deposit"}], "demo": {"voters_total": 9903, "male": 4906, "female": 4997, "ages": [["18-20", 383], ["21-29", 1379], ["30-39", 1972], ["40-49", 2121], ["50-59", 1273], ["60-69", 1328], ["70-79", 1058], ["80-89", 310], ["90+", 79]], "ethnic": {"malay": 8046, "chinese": 1434, "indian": 347, "orang_asli": 6, "other": 56}, "votertype": {"regular": 9903, "early": 0, "postal": 0}}, "dm": [{"dm": "129/17/01 Temaris", "num_saluran": 1, "voters": 415, "issued": 318, "valid": 310, "rejected": 8, "cand_votes": {"R8YEJ": 214, "VPMGV": 8, "Z4AK4": 88}, "turnout": 76.63}, {"dm": "129/17/02 FELDA Kepis", "num_saluran": 5, "voters": 2068, "issued": 1626, "valid": 1617, "rejected": 9, "cand_votes": {"R8YEJ": 1276, "VPMGV": 170, "Z4AK4": 171}, "turnout": 78.63}, {"dm": "129/17/03 Rembang Panas", "num_saluran": 3, "voters": 1090, "issued": 837, "valid": 835, "rejected": 2, "cand_votes": {"R8YEJ": 698, "VPMGV": 33, "Z4AK4": 104}, "turnout": 76.79}, {"dm": "129/17/04 Kampong Sungai Dua", "num_saluran": 3, "voters": 1345, "issued": 1023, "valid": 998, "rejected": 25, "cand_votes": {"R8YEJ": 792, "VPMGV": 62, "Z4AK4": 144}, "turnout": 76.06}, {"dm": "129/17/05 Kampong Kuala Dioh", "num_saluran": 4, "voters": 1568, "issued": 1103, "valid": 1087, "rejected": 16, "cand_votes": {"R8YEJ": 641, "VPMGV": 66, "Z4AK4": 380}, "turnout": 70.34}, {"dm": "129/17/06 Sawah Lebar", "num_saluran": 1, "voters": 378, "issued": 275, "valid": 273, "rejected": 2, "cand_votes": {"R8YEJ": 177, "VPMGV": 12, "Z4AK4": 84}, "turnout": 72.75}, {"dm": "129/17/07 Kampong Dioh", "num_saluran": 3, "voters": 1186, "issued": 820, "valid": 814, "rejected": 6, "cand_votes": {"R8YEJ": 427, "VPMGV": 19, "Z4AK4": 368}, "turnout": 69.14}, {"dm": "129/17/08 Tebat Kering", "num_saluran": 2, "voters": 471, "issued": 323, "valid": 320, "rejected": 3, "cand_votes": {"R8YEJ": 147, "VPMGV": 5, "Z4AK4": 168}, "turnout": 68.58}, {"dm": "129/17/09 Senaling", "num_saluran": 3, "voters": 1382, "issued": 984, "valid": 969, "rejected": 15, "cand_votes": {"R8YEJ": 575, "VPMGV": 50, "Z4AK4": 344}, "turnout": 71.2}, {"dm": "129/17/UP Undi Pos", "num_saluran": 1, "voters": 0, "issued": 141, "valid": 120, "rejected": 13, "cand_votes": {"R8YEJ": 87, "VPMGV": 7, "Z4AK4": 26}, "turnout": null}], "saluran": [{"dm": "129/17/01 Temaris", "pm": "Balai Raya Kampung Temeris", "saluran": 1, "voters_total": 415, "ballots_issued": 318, "votes_valid": 310, "votes_rejected": 8, "turnout": 76.63, "avg_age": 46.7, "chinese_pct": 3.6, "malay_pct": 81.9, "indian_pct": 11.3, "cand_votes": {"R8YEJ": 214, "VPMGV": 8, "Z4AK4": 88}}, {"dm": "129/17/02 FELDA Kepis", "pm": "SK (FELDA) Kepis", "saluran": 1, "voters_total": 350, "ballots_issued": 303, "votes_valid": 300, "votes_rejected": 3, "turnout": 86.57, "avg_age": 68.9, "chinese_pct": 0, "malay_pct": 98.6, "indian_pct": 0.9, "cand_votes": {"R8YEJ": 245, "VPMGV": 27, "Z4AK4": 28}}, {"dm": "129/17/02 FELDA Kepis", "pm": "SK (FELDA) Kepis", "saluran": 2, "voters_total": 350, "ballots_issued": 296, "votes_valid": 295, "votes_rejected": 1, "turnout": 84.57, "avg_age": 56.6, "chinese_pct": 0, "malay_pct": 100, "indian_pct": 0, "cand_votes": {"R8YEJ": 241, "VPMGV": 28, "Z4AK4": 26}}, {"dm": "129/17/02 FELDA Kepis", "pm": "SK (FELDA) Kepis", "saluran": 3, "voters_total": 450, "ballots_issued": 335, "votes_valid": 334, "votes_rejected": 1, "turnout": 74.44, "avg_age": 44.2, "chinese_pct": 0, "malay_pct": 99.1, "indian_pct": 0.9, "cand_votes": {"R8YEJ": 255, "VPMGV": 40, "Z4AK4": 39}}, {"dm": "129/17/02 FELDA Kepis", "pm": "SK (FELDA) Kepis", "saluran": 4, "voters_total": 450, "ballots_issued": 342, "votes_valid": 341, "votes_rejected": 1, "turnout": 76.0, "avg_age": 37.9, "chinese_pct": 0, "malay_pct": 98.9, "indian_pct": 0.2, "cand_votes": {"R8YEJ": 262, "VPMGV": 39, "Z4AK4": 40}}, {"dm": "129/17/02 FELDA Kepis", "pm": "SK (FELDA) Kepis", "saluran": 5, "voters_total": 468, "ballots_issued": 350, "votes_valid": 347, "votes_rejected": 3, "turnout": 74.79, "avg_age": 25.9, "chinese_pct": 0, "malay_pct": 99.1, "indian_pct": 0.2, "cand_votes": {"R8YEJ": 273, "VPMGV": 36, "Z4AK4": 38}}, {"dm": "129/17/03 Rembang Panas", "pm": "SK Rembang Panas", "saluran": 1, "voters_total": 350, "ballots_issued": 269, "votes_valid": 268, "votes_rejected": 1, "turnout": 76.86, "avg_age": 68.5, "chinese_pct": 0.3, "malay_pct": 99.1, "indian_pct": 0.3, "cand_votes": {"R8YEJ": 221, "VPMGV": 9, "Z4AK4": 38}}, {"dm": "129/17/03 Rembang Panas", "pm": "SK Rembang Panas", "saluran": 2, "voters_total": 370, "ballots_issued": 292, "votes_valid": 291, "votes_rejected": 1, "turnout": 78.92, "avg_age": 48.6, "chinese_pct": 0, "malay_pct": 99.5, "indian_pct": 0.5, "cand_votes": {"R8YEJ": 242, "VPMGV": 14, "Z4AK4": 35}}, {"dm": "129/17/03 Rembang Panas", "pm": "SK Rembang Panas", "saluran": 3, "voters_total": 370, "ballots_issued": 276, "votes_valid": 276, "votes_rejected": 0, "turnout": 74.59, "avg_age": 29.7, "chinese_pct": 0, "malay_pct": 97.6, "indian_pct": 0.3, "cand_votes": {"R8YEJ": 235, "VPMGV": 10, "Z4AK4": 31}}, {"dm": "129/17/04 Kampong Sungai Dua", "pm": "SK Sungai Dua", "saluran": 1, "voters_total": 350, "ballots_issued": 272, "votes_valid": 254, "votes_rejected": 18, "turnout": 77.71, "avg_age": 67.1, "chinese_pct": 0, "malay_pct": 99.4, "indian_pct": 0.3, "cand_votes": {"R8YEJ": 207, "VPMGV": 20, "Z4AK4": 27}}, {"dm": "129/17/04 Kampong Sungai Dua", "pm": "SK Sungai Dua", "saluran": 2, "voters_total": 495, "ballots_issued": 382, "votes_valid": 375, "votes_rejected": 7, "turnout": 77.17, "avg_age": 47.4, "chinese_pct": 0.4, "malay_pct": 99.2, "indian_pct": 0, "cand_votes": {"R8YEJ": 295, "VPMGV": 24, "Z4AK4": 56}}, {"dm": "129/17/04 Kampong Sungai Dua", "pm": "SK Sungai Dua", "saluran": 3, "voters_total": 500, "ballots_issued": 369, "votes_valid": 369, "votes_rejected": 0, "turnout": 73.8, "avg_age": 28, "chinese_pct": 0, "malay_pct": 98.8, "indian_pct": 0.2, "cand_votes": {"R8YEJ": 290, "VPMGV": 18, "Z4AK4": 61}}, {"dm": "129/17/05 Kampong Kuala Dioh", "pm": "Kolej Matrikulasi Negeri Sembilan", "saluran": 1, "voters_total": 350, "ballots_issued": 239, "votes_valid": 237, "votes_rejected": 2, "turnout": 68.29, "avg_age": 72.3, "chinese_pct": 48.6, "malay_pct": 51.1, "indian_pct": 0.3, "cand_votes": {"R8YEJ": 108, "VPMGV": 8, "Z4AK4": 121}}, {"dm": "129/17/05 Kampong Kuala Dioh", "pm": "Kolej Matrikulasi Negeri Sembilan", "saluran": 2, "voters_total": 350, "ballots_issued": 273, "votes_valid": 271, "votes_rejected": 2, "turnout": 78.0, "avg_age": 59.5, "chinese_pct": 32, "malay_pct": 65.4, "indian_pct": 1.7, "cand_votes": {"R8YEJ": 136, "VPMGV": 20, "Z4AK4": 115}}, {"dm": "129/17/05 Kampong Kuala Dioh", "pm": "Kolej Matrikulasi Negeri Sembilan", "saluran": 3, "voters_total": 434, "ballots_issued": 286, "votes_valid": 280, "votes_rejected": 6, "turnout": 65.9, "avg_age": 41, "chinese_pct": 16.1, "malay_pct": 78.8, "indian_pct": 4.6, "cand_votes": {"R8YEJ": 184, "VPMGV": 21, "Z4AK4": 75}}, {"dm": "129/17/05 Kampong Kuala Dioh", "pm": "Kolej Matrikulasi Negeri Sembilan", "saluran": 4, "voters_total": 434, "ballots_issued": 305, "votes_valid": 299, "votes_rejected": 6, "turnout": 70.28, "avg_age": 26.6, "chinese_pct": 9.9, "malay_pct": 83.4, "indian_pct": 4.1, "cand_votes": {"R8YEJ": 213, "VPMGV": 17, "Z4AK4": 69}}, {"dm": "129/17/06 Sawah Lebar", "pm": "Dewan Minda Kampung Sawah Lebar", "saluran": 1, "voters_total": 378, "ballots_issued": 275, "votes_valid": 273, "votes_rejected": 2, "turnout": 72.75, "avg_age": 51.4, "chinese_pct": 15.3, "malay_pct": 80.2, "indian_pct": 3.4, "cand_votes": {"R8YEJ": 177, "VPMGV": 12, "Z4AK4": 84}}, {"dm": "129/17/07 Kampong Dioh", "pm": "SK Tunku Khurshiah", "saluran": 1, "voters_total": 350, "ballots_issued": 235, "votes_valid": 232, "votes_rejected": 3, "turnout": 67.14, "avg_age": 71.9, "chinese_pct": 58.3, "malay_pct": 34.6, "indian_pct": 6.9, "cand_votes": {"R8YEJ": 86, "VPMGV": 9, "Z4AK4": 137}}, {"dm": "129/17/07 Kampong Dioh", "pm": "SK Tunku Khurshiah", "saluran": 2, "voters_total": 350, "ballots_issued": 249, "votes_valid": 249, "votes_rejected": 0, "turnout": 71.14, "avg_age": 52, "chinese_pct": 45.4, "malay_pct": 45.4, "indian_pct": 8.6, "cand_votes": {"R8YEJ": 128, "VPMGV": 3, "Z4AK4": 118}}, {"dm": "129/17/07 Kampong Dioh", "pm": "SK Tunku Khurshiah", "saluran": 3, "voters_total": 486, "ballots_issued": 336, "votes_valid": 333, "votes_rejected": 3, "turnout": 69.14, "avg_age": 32.8, "chinese_pct": 28.8, "malay_pct": 54.3, "indian_pct": 15.6, "cand_votes": {"R8YEJ": 213, "VPMGV": 7, "Z4AK4": 113}}, {"dm": "129/17/08 Tebat Kering", "pm": "SJK (T) Kuala Pilah", "saluran": 1, "voters_total": 200, "ballots_issued": 131, "votes_valid": 129, "votes_rejected": 2, "turnout": 65.5, "avg_age": 68.8, "chinese_pct": 54.5, "malay_pct": 29.5, "indian_pct": 15.5, "cand_votes": {"R8YEJ": 51, "VPMGV": 2, "Z4AK4": 76}}, {"dm": "129/17/08 Tebat Kering", "pm": "SJK (T) Kuala Pilah", "saluran": 2, "voters_total": 271, "ballots_issued": 192, "votes_valid": 191, "votes_rejected": 1, "turnout": 70.85, "avg_age": 37.8, "chinese_pct": 32.1, "malay_pct": 53.1, "indian_pct": 14.8, "cand_votes": {"R8YEJ": 96, "VPMGV": 3, "Z4AK4": 92}}, {"dm": "129/17/09 Senaling", "pm": "SK Senaling", "saluran": 1, "voters_total": 430, "ballots_issued": 310, "votes_valid": 306, "votes_rejected": 4, "turnout": 72.09, "avg_age": 69.1, "chinese_pct": 28.4, "malay_pct": 69.8, "indian_pct": 1.6, "cand_votes": {"R8YEJ": 166, "VPMGV": 14, "Z4AK4": 126}}, {"dm": "129/17/09 Senaling", "pm": "SK Senaling", "saluran": 2, "voters_total": 476, "ballots_issued": 323, "votes_valid": 313, "votes_rejected": 10, "turnout": 67.86, "avg_age": 48.5, "chinese_pct": 19.7, "malay_pct": 77.7, "indian_pct": 1.9, "cand_votes": {"R8YEJ": 183, "VPMGV": 14, "Z4AK4": 116}}, {"dm": "129/17/09 Senaling", "pm": "SK Senaling", "saluran": 3, "voters_total": 476, "ballots_issued": 351, "votes_valid": 350, "votes_rejected": 1, "turnout": 73.74, "avg_age": 28.2, "chinese_pct": 10.1, "malay_pct": 87.2, "indian_pct": 2.1, "cand_votes": {"R8YEJ": 226, "VPMGV": 22, "Z4AK4": 102}}, {"dm": "129/17/UP Undi Pos", "pm": "Undi Pos", "saluran": 1, "voters_total": 0, "ballots_issued": 141, "votes_valid": 120, "votes_rejected": 13, "turnout": null, "avg_age": null, "chinese_pct": null, "malay_pct": null, "indian_pct": null, "cand_votes": {"R8YEJ": 87, "VPMGV": 7, "Z4AK4": 26}}]}, "prev": {"code": "N16", "seat": "N.16 Seri Menanti"}, "next": {"code": "N18", "seat": "N.18 Pilah"}};</script>
+  <script src="../assets/common.js"></script>
+  <script src="../assets/seat.js"></script>
+</body>
+</html>

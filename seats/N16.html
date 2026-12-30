@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N.16 Seri Menanti — Negeri Sembilan SE-15 &amp; SE-16 Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <a class="back-link" href="../index.html">← <span data-i18n="back_to_map">State Map &amp; Index</span></a>
+        <div class="brand" data-i18n="brand_seat">ELECTIONDATA.MY · NEGERI SEMBILAN</div>
+      </div>
+      <div class="controls">
+        <div class="seg-group" aria-label="Language">
+          <button class="seg-btn active" data-lang-btn="en">EN</button>
+          <button class="seg-btn" data-lang-btn="zh">中文</button>
+        </div>
+        <div class="seg-group" aria-label="Font size">
+          <button class="seg-btn" data-font-btn="14">A-</button>
+          <button class="seg-btn active" data-font-btn="16">A</button>
+          <button class="seg-btn" data-font-btn="18">A+</button>
+          <button class="seg-btn" data-font-btn="20">A++</button>
+        </div>
+        <div class="seg-group" aria-label="Theme">
+          <button class="seg-btn active" data-theme-btn="light" data-i18n="light">Light</button>
+          <button class="seg-btn" data-theme-btn="dark" data-i18n="dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="masthead animate-in">
+      <div class="masthead-main">
+        <div class="dateline" id="seat-dateline">NEGERI SEMBILAN</div>
+        <h1 id="seat-title">N.16 Seri Menanti</h1>
+        <p class="subtitle" id="seat-subtitle"></p>
+      </div>
+      <div class="election-switcher">
+        <span class="switcher-label" data-i18n="election_view">Election View</span>
+        <div class="seg-group">
+          <button class="seg-btn active" data-election-btn="se16" data-i18n="se16_label">SE-16 (2026)</button>
+          <button class="seg-btn" data-election-btn="se15" data-i18n="se15_label">SE-15 (2023)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi-card animate-in stagger-1">
+        <div class="kpi-label" data-i18n="winner_label">Winner</div>
+        <div class="kpi-value" id="kpi-win-name">—</div>
+        <div class="kpi-sub mono" id="kpi-win-sub">—</div>
+      </div>
+      <div class="kpi-card animate-in stagger-2">
+        <div class="kpi-label" data-i18n="runner_label">Runner-up</div>
+        <div class="kpi-value" id="kpi-run-name">—</div>
+        <div class="kpi-sub mono" id="kpi-run-sub">—</div>
+      </div>
+      <div class="kpi-card animate-in stagger-3">
+        <div class="kpi-label" data-i18n="majority_turnout_label">Majority &amp; Turnout</div>
+        <div class="kpi-value mono" id="kpi-maj-val">—</div>
+        <div class="kpi-sub mono" id="kpi-maj-sub">—</div>
+      </div>
+      <div class="kpi-card animate-in stagger-4">
+        <div class="kpi-label" data-i18n="swing_label">Turnout &amp; Swing vs Prior</div>
+        <div class="kpi-value" id="kpi-swing-val">—</div>
+        <div class="kpi-sub mono" id="kpi-swing-sub">—</div>
+      </div>
+    </section>
+
+    <section class="insights reveal">
+      <h2 data-i18n="seat_insights_title">Key Findings</h2>
+      <ul id="insights-list"></ul>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 data-i18n="s_demo_title">1. Electorate Profile &amp; SE-15 vs SE-16 Comparison</h2>
+        <span class="section-tag" id="demo-voters-tag">—</span>
+      </div>
+      <div class="two-col" style="margin-bottom:1.25rem">
+        <div class="panel">
+          <h3 class="panel-title" data-i18n="s_ethnic_title">Ethnic &amp; Gender Profile</h3>
+          <div id="demo-ethnic-bars"></div>
+          <h3 class="panel-title" style="margin-top:1.25rem" data-i18n="s_age_title">Age Distribution</h3>
+          <div class="chart-wrap" id="demo-age-chart"></div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title" data-i18n="s_hist_title">Contest Comparison: SE-15 (2023) vs SE-16 (2026)</h3>
+          <div class="table-wrap" style="margin-bottom:1.15rem">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="col_metric">Metric</th>
+                  <th class="num">SE-15 (2023)</th>
+                  <th class="num">SE-16 (2026)</th>
+                </tr>
+              </thead>
+              <tbody id="seat-compare-body"></tbody>
+            </table>
+          </div>
+          <h3 class="panel-title" data-i18n="s_cands_title">Candidate Results</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="col_cand">Candidate</th>
+                  <th data-i18n="col_party">Party</th>
+                  <th class="num" data-i18n="col_votes">Votes</th>
+                  <th class="num">%</th>
+                  <th data-i18n="col_swing">Status</th>
+                </tr>
+              </thead>
+              <tbody id="cands-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 data-i18n="s_dm_title">2. Polling District (DM) Breakdown</h2>
+        <span class="section-tag" id="dm-count-tag">—</span>
+      </div>
+      <div class="panel" style="margin-bottom:1.25rem">
+        <div class="chart-legend" id="dm-legend"></div>
+        <div id="dm-bars"></div>
+      </div>
+      <div class="table-wrap">
+        <table id="dm-table">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 data-i18n="s_sal_title">3. Saluran (Voting Stream) Deep Dive</h2>
+        <span class="section-tag" id="sal-count-tag">—</span>
+      </div>
+      <div class="panel" style="margin-bottom:1.25rem">
+        <h3 class="panel-title" data-i18n="s_sal_chart_title">Generational Pattern: Saluran 1 (Oldest) to Youngest Streams</h3>
+        <div class="chart-legend" id="sal-legend"></div>
+        <div class="chart-wrap" id="saluran-trend-chart"></div>
+      </div>
+      <div class="filter-bar">
+        <select id="sal-dm-filter" class="filter-select"></select>
+        <select id="sal-num-filter" class="filter-select"></select>
+        <input type="text" id="sal-search" class="filter-input" data-i18n-placeholder="search_pm_ph" placeholder="Search polling centre (PM)..." />
+      </div>
+      <div class="table-wrap">
+        <table id="saluran-table">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <nav class="seat-nav">
+      <a class="seat-nav-btn" href="N15.html">← N.15 Juasseh</a>
+      <a class="seat-nav-btn" href="../index.html" data-i18n="back_to_map">State Map &amp; Index</a>
+      <a class="seat-nav-btn" href="N17.html">N.17 Senaling →</a>
+    </nav>
+
+    <footer>
+      <div data-i18n="footer_src">
+        Source: ElectionData.MY (SE-15 2023-08-12 &amp; SE-16 2026-08-01).
+      </div>
+    </footer>
+  </main>
+
+  <script>window.SEAT_DATA = {"seat": "N.16 Seri Menanti", "code": "N16", "se15": {"stats": {"date": "2023-08-12", "voters_total": 10045, "ballots_issued": 7128, "ballots_not_returned": 7, "votes_rejected": 69, "votes_valid": 7052, "majority": 370, "n_candidates": 2, "voter_turnout": 70.96067695370832, "majority_perc": 5.246738513896767, "votes_rejected_perc": 0.9689650330009829}, "cands": [{"ballot_order": 1, "uid": "DEAZR", "name": "Muhammad Sufian bin Maradzi", "sex": "M", "ethnicity": "Malay", "age": 41, "party": "UMNO", "party_uid": "001-UMNO", "coalition": "BN", "coalition_uid": "001-BN", "votes": 3711, "votes_perc": 52.62336925694838, "rank": 1, "result": "won"}, {"ballot_order": 2, "uid": "1BV04", "name": "Jamali bin Salam", "sex": "M", "ethnicity": "Malay", "age": 70, "party": "BERSATU", "party_uid": "107-BERSATU", "coalition": "PN", "coalition_uid": "011-PN", "votes": 3341, "votes_perc": 47.37663074305162, "rank": 2, "result": "lost"}], "demo": {"voters_total": 10045, "male": 4914, "female": 5131, "ages": [["18-20", 396], ["21-29", 1702], ["30-39", 1829], ["40-49", 1803], ["50-59", 1667], ["60-69", 1402], ["70-79", 741], ["80-89", 405], ["90+", 100]], "ethnic": {"malay": 9202, "chinese": 246, "indian": 34, "orang_asli": 487, "other": 57}, "votertype": {"regular": 10021, "early": 24, "postal": 0}}, "dm": [{"dm": "129/16/00 Undi Awal", "num_saluran": 1, "voters": 24, "issued": 23, "valid": 23, "rejected": 0, "cand_votes": {"DEAZR": 15, "1BV04": 8}, "turnout": 95.83}, {"dm": "129/16/01 Kampong Langkap", "num_saluran": 2, "voters": 417, "issued": 293, "valid": 284, "rejected": 9, "cand_votes": {"DEAZR": 214, "1BV04": 70}, "turnout": 70.26}, {"dm": "129/16/02 Kampong Ulu Bendol", "num_saluran": 3, "voters": 829, "issued": 610, "valid": 605, "rejected": 5, "cand_votes": {"DEAZR": 316, "1BV04": 289}, "turnout": 73.58}, {"dm": "129/16/03 Terachi", "num_saluran": 5, "voters": 1668, "issued": 1224, "valid": 1214, "rejected": 10, "cand_votes": {"DEAZR": 645, "1BV04": 569}, "turnout": 73.38}, {"dm": "129/16/04 Kampong Talang", "num_saluran": 3, "voters": 912, "issued": 662, "valid": 656, "rejected": 6, "cand_votes": {"DEAZR": 348, "1BV04": 308}, "turnout": 72.59}, {"dm": "129/16/05 Kampong Gemetir", "num_saluran": 3, "voters": 925, "issued": 658, "valid": 651, "rejected": 7, "cand_votes": {"DEAZR": 316, "1BV04": 335}, "turnout": 71.14}, {"dm": "129/16/06 Kampong Ibol", "num_saluran": 3, "voters": 867, "issued": 608, "valid": 606, "rejected": 2, "cand_votes": {"DEAZR": 305, "1BV04": 301}, "turnout": 70.13}, {"dm": "129/16/07 Kampong Tengah", "num_saluran": 3, "voters": 609, "issued": 404, "valid": 402, "rejected": 2, "cand_votes": {"DEAZR": 220, "1BV04": 182}, "turnout": 66.34}, {"dm": "129/16/08 Tanjong Ipoh", "num_saluran": 3, "voters": 1212, "issued": 789, "valid": 780, "rejected": 9, "cand_votes": {"DEAZR": 415, "1BV04": 365}, "turnout": 65.1}, {"dm": "129/16/09 Kampung Gamin", "num_saluran": 2, "voters": 409, "issued": 284, "valid": 284, "rejected": 0, "cand_votes": {"DEAZR": 141, "1BV04": 143}, "turnout": 69.44}, {"dm": "129/16/10 Kampong Buyau", "num_saluran": 2, "voters": 450, "issued": 301, "valid": 300, "rejected": 1, "cand_votes": {"DEAZR": 146, "1BV04": 154}, "turnout": 66.89}, {"dm": "129/16/11 Sri Menanti", "num_saluran": 3, "voters": 775, "issued": 516, "valid": 515, "rejected": 1, "cand_votes": {"DEAZR": 237, "1BV04": 278}, "turnout": 66.58}, {"dm": "129/16/12 Kampung Sikai", "num_saluran": 2, "voters": 397, "issued": 258, "valid": 257, "rejected": 1, "cand_votes": {"DEAZR": 135, "1BV04": 122}, "turnout": 64.99}, {"dm": "129/16/13 Gunong Pasir", "num_saluran": 2, "voters": 551, "issued": 396, "valid": 385, "rejected": 11, "cand_votes": {"DEAZR": 213, "1BV04": 172}, "turnout": 71.87}, {"dm": "129/16/UP Undi Pos", "num_saluran": 1, "voters": 0, "issued": 102, "valid": 90, "rejected": 5, "cand_votes": {"DEAZR": 45, "1BV04": 45}, "turnout": null}], "saluran": [{"dm": "129/16/00 Undi Awal", "pm": "Ruang A Dewan Serbaguna IPD Kuala Pilah", "saluran": 1, "voters_total": 24, "ballots_issued": 23, "votes_valid": 23, "votes_rejected": 0, "turnout": 95.83, "avg_age": 37.1, "chinese_pct": 0, "malay_pct": 91.7, "indian_pct": 0, "cand_votes": {"DEAZR": 15, "1BV04": 8}}, {"dm": "129/16/01 Kampong Langkap", "pm": "Balai Raya Kampung Langkap", "saluran": 1, "voters_total": 200, "ballots_issued": 155, "votes_valid": 148, "votes_rejected": 7, "turnout": 77.5, "avg_age": 51.1, "chinese_pct": 1, "malay_pct": 0.5, "indian_pct": 0.5, "cand_votes": {"DEAZR": 116, "1BV04": 32}}, {"dm": "129/16/01 Kampong Langkap", "pm": "Balai Raya Kampung Langkap", "saluran": 2, "voters_total": 217, "ballots_issued": 138, "votes_valid": 136, "votes_rejected": 2, "turnout": 63.59, "avg_age": 27.4, "chinese_pct": 0, "malay_pct": 0.9, "indian_pct": 0, "cand_votes": {"DEAZR": 98, "1BV04": 38}}, {"dm": "129/16/02 Kampong Ulu Bendol", "pm": "SK Ulu Bendol", "saluran": 1, "voters_total": 200, "ballots_issued": 144, "votes_valid": 143, "votes_rejected": 1, "turnout": 72.0, "avg_age": 66.4, "chinese_pct": 2, "malay_pct": 97.5, "indian_pct": 0.5, "cand_votes": {"DEAZR": 88, "1BV04": 55}}, {"dm": "129/16/02 Kampong Ulu Bendol", "pm": "SK Ulu Bendol", "saluran": 2, "voters_total": 314, "ballots_issued": 247, "votes_valid": 244, "votes_rejected": 3, "turnout": 78.66, "avg_age": 47.8, "chinese_pct": 1, "malay_pct": 98.7, "indian_pct": 0, "cand_votes": {"DEAZR": 114, "1BV04": 130}}, {"dm": "129/16/02 Kampong Ulu Bendol", "pm": "SK Ulu Bendol", "saluran": 3, "voters_total": 315, "ballots_issued": 219, "votes_valid": 218, "votes_rejected": 1, "turnout": 69.52, "avg_age": 27.3, "chinese_pct": 0, "malay_pct": 99.4, "indian_pct": 0, "cand_votes": {"DEAZR": 114, "1BV04": 104}}, {"dm": "129/16/03 Terachi", "pm": "SK Yamtuan Hitam", "saluran": 1, "voters_total": 205, "ballots_issued": 131, "votes_valid": 127, "votes_rejected": 4, "turnout": 63.9, "avg_age": 71.4, "chinese_pct": 0.5, "malay_pct": 97.1, "indian_pct": 0, "cand_votes": {"DEAZR": 93, "1BV04": 34}}, {"dm": "129/16/03 Terachi", "pm": "SK Yamtuan Hitam", "saluran": 2, "voters_total": 206, "ballots_issued": 177, "votes_valid": 175, "votes_rejected": 2, "turnout": 85.92, "avg_age": 65, "chinese_pct": 0.5, "malay_pct": 95.6, "indian_pct": 0, "cand_votes": {"DEAZR": 115, "1BV04": 60}}, {"dm": "129/16/03 Terachi", "pm": "SK Yamtuan Hitam", "saluran": 3, "voters_total": 419, "ballots_issued": 337, "votes_valid": 337, "votes_rejected": 0, "turnout": 80.43, "avg_age": 51.9, "chinese_pct": 0.7, "malay_pct": 95.5, "indian_pct": 0, "cand_votes": {"DEAZR": 166, "1BV04": 171}}, {"dm": "129/16/03 Terachi", "pm": "SK Yamtuan Hitam", "saluran": 4, "voters_total": 419, "ballots_issued": 288, "votes_valid": 288, "votes_rejected": 0, "turnout": 68.74, "avg_age": 38.4, "chinese_pct": 0, "malay_pct": 95.7, "indian_pct": 0.2, "cand_votes": {"DEAZR": 125, "1BV04": 163}}, {"dm": "129/16/03 Terachi", "pm": "SK Yamtuan Hitam", "saluran": 5, "voters_total": 419, "ballots_issued": 291, "votes_valid": 287, "votes_rejected": 4, "turnout": 69.45, "avg_age": 25.3, "chinese_pct": 0, "malay_pct": 91.4, "indian_pct": 0.2, "cand_votes": {"DEAZR": 146, "1BV04": 141}}, {"dm": "129/16/04 Kampong Talang", "pm": "SK Talang", "saluran": 1, "voters_total": 220, "ballots_issued": 149, "votes_valid": 147, "votes_rejected": 2, "turnout": 67.73, "avg_age": 69.1, "chinese_pct": 0, "malay_pct": 100, "indian_pct": 0, "cand_votes": {"DEAZR": 93, "1BV04": 54}}, {"dm": "129/16/04 Kampong Talang", "pm": "SK Talang", "saluran": 2, "voters_total": 346, "ballots_issued": 259, "votes_valid": 259, "votes_rejected": 0, "turnout": 74.86, "avg_age": 50, "chinese_pct": 0, "malay_pct": 99.7, "indian_pct": 0, "cand_votes": {"DEAZR": 131, "1BV04": 128}}, {"dm": "129/16/04 Kampong Talang", "pm": "SK Talang", "saluran": 3, "voters_total": 346, "ballots_issued": 254, "votes_valid": 250, "votes_rejected": 4, "turnout": 73.41, "avg_age": 29.8, "chinese_pct": 0.3, "malay_pct": 98.3, "indian_pct": 0, "cand_votes": {"DEAZR": 124, "1BV04": 126}}, {"dm": "129/16/05 Kampong Gemetir", "pm": "SMK Dato' Abdul Samad", "saluran": 1, "voters_total": 235, "ballots_issued": 161, "votes_valid": 159, "votes_rejected": 2, "turnout": 68.51, "avg_age": 68.9, "chinese_pct": 1.7, "malay_pct": 97.9, "indian_pct": 0, "cand_votes": {"DEAZR": 92, "1BV04": 67}}, {"dm": "129/16/05 Kampong Gemetir", "pm": "SMK Dato' Abdul Samad", "saluran": 2, "voters_total": 345, "ballots_issued": 255, "votes_valid": 252, "votes_rejected": 3, "turnout": 73.91, "avg_age": 48.1, "chinese_pct": 0, "malay_pct": 99.4, "indian_pct": 0.6, "cand_votes": {"DEAZR": 121, "1BV04": 131}}, {"dm": "129/16/05 Kampong Gemetir", "pm": "SMK Dato' Abdul Samad", "saluran": 3, "voters_total": 345, "ballots_issued": 242, "votes_valid": 240, "votes_rejected": 2, "turnout": 70.14, "avg_age": 27.2, "chinese_pct": 0, "malay_pct": 99.1, "indian_pct": 0.3, "cand_votes": {"DEAZR": 103, "1BV04": 137}}, {"dm": "129/16/06 Kampong Ibol", "pm": "Dewan Orang Ramai Kampung Gemetir", "saluran": 1, "voters_total": 215, "ballots_issued": 152, "votes_valid": 151, "votes_rejected": 1, "turnout": 70.7, "avg_age": 68.1, "chinese_pct": 9.8, "malay_pct": 89.8, "indian_pct": 0.5, "cand_votes": {"DEAZR": 94, "1BV04": 57}}, {"dm": "129/16/06 Kampong Ibol", "pm": "Dewan Orang Ramai Kampung Gemetir", "saluran": 2, "voters_total": 326, "ballots_issued": 232, "votes_valid": 232, "votes_rejected": 0, "turnout": 71.17, "avg_age": 47.9, "chinese_pct": 1.8, "malay_pct": 96.9, "indian_pct": 0, "cand_votes": {"DEAZR": 101, "1BV04": 131}}, {"dm": "129/16/06 Kampong Ibol", "pm": "Dewan Orang Ramai Kampung Gemetir", "saluran": 3, "voters_total": 326, "ballots_issued": 224, "votes_valid": 223, "votes_rejected": 1, "turnout": 68.71, "avg_age": 26.1, "chinese_pct": 1.5, "malay_pct": 97.2, "indian_pct": 0, "cand_votes": {"DEAZR": 110, "1BV04": 113}}, {"dm": "129/16/07 Kampong Tengah", "pm": "SK Yamtuan Lenggang", "saluran": 1, "voters_total": 198, "ballots_issued": 129, "votes_valid": 128, "votes_rejected": 1, "turnout": 65.15, "avg_age": 69.8, "chinese_pct": 1, "malay_pct": 99, "indian_pct": 0, "cand_votes": {"DEAZR": 82, "1BV04": 46}}, {"dm": "129/16/07 Kampong Tengah", "pm": "SK Yamtuan Lenggang", "saluran": 2, "voters_total": 205, "ballots_issued": 147, "votes_valid": 147, "votes_rejected": 0, "turnout": 71.71, "avg_age": 51.4, "chinese_pct": 0.5, "malay_pct": 99.5, "indian_pct": 0, "cand_votes": {"DEAZR": 74, "1BV04": 73}}, {"dm": "129/16/07 Kampong Tengah", "pm": "SK Yamtuan Lenggang", "saluran": 3, "voters_total": 206, "ballots_issued": 128, "votes_valid": 127, "votes_rejected": 1, "turnout": 62.14, "avg_age": 29.2, "chinese_pct": 0.5, "malay_pct": 97.1, "indian_pct": 0.5, "cand_votes": {"DEAZR": 64, "1BV04": 63}}, {"dm": "129/16/08 Tanjong Ipoh", "pm": "SK Dato' Idris", "saluran": 1, "voters_total": 378, "ballots_issued": 231, "votes_valid": 227, "votes_rejected": 4, "turnout": 61.11, "avg_age": 68.5, "chinese_pct": 22.2, "malay_pct": 74.6, "indian_pct": 1.9, "cand_votes": {"DEAZR": 153, "1BV04": 74}}, {"dm": "129/16/08 Tanjong Ipoh", "pm": "SK Dato' Idris", "saluran": 2, "voters_total": 417, "ballots_issued": 286, "votes_valid": 284, "votes_rejected": 2, "turnout": 68.59, "avg_age": 50.2, "chinese_pct": 7.9, "malay_pct": 90.4, "indian_pct": 1.2, "cand_votes": {"DEAZR": 129, "1BV04": 155}}, {"dm": "129/16/08 Tanjong Ipoh", "pm": "SK Dato' Idris", "saluran": 3, "voters_total": 417, "ballots_issued": 272, "votes_valid": 269, "votes_rejected": 3, "turnout": 65.23, "avg_age": 29.9, "chinese_pct": 7.4, "malay_pct": 88.5, "indian_pct": 0.7, "cand_votes": {"DEAZR": 133, "1BV04": 136}}, {"dm": "129/16/09 Kampung Gamin", "pm": "Balai Raya Kampung Gamin", "saluran": 1, "voters_total": 155, "ballots_issued": 106, "votes_valid": 106, "votes_rejected": 0, "turnout": 68.39, "avg_age": 70.7, "chinese_pct": 0, "malay_pct": 100, "indian_pct": 0, "cand_votes": {"DEAZR": 71, "1BV04": 35}}, {"dm": "129/16/09 Kampung Gamin", "pm": "Balai Raya Kampung Gamin", "saluran": 2, "voters_total": 254, "ballots_issued": 178, "votes_valid": 178, "votes_rejected": 0, "turnout": 70.08, "avg_age": 39.3, "chinese_pct": 0, "malay_pct": 98.4, "indian_pct": 1.2, "cand_votes": {"DEAZR": 70, "1BV04": 108}}, {"dm": "129/16/10 Kampong Buyau", "pm": "SMK Tunku Besar Burhanuddin", "saluran": 1, "voters_total": 165, "ballots_issued": 110, "votes_valid": 109, "votes_rejected": 1, "turnout": 66.67, "avg_age": 68.4, "chinese_pct": 0, "malay_pct": 99.4, "indian_pct": 0, "cand_votes": {"DEAZR": 65, "1BV04": 44}}, {"dm": "129/16/10 Kampong Buyau", "pm": "SMK Tunku Besar Burhanuddin", "saluran": 2, "voters_total": 285, "ballots_issued": 191, "votes_valid": 191, "votes_rejected": 0, "turnout": 67.02, "avg_age": 39.2, "chinese_pct": 0, "malay_pct": 97.5, "indian_pct": 0.7, "cand_votes": {"DEAZR": 81, "1BV04": 110}}, {"dm": "129/16/11 Sri Menanti", "pm": "SK Tunku Laksamana Nasir", "saluran": 1, "voters_total": 237, "ballots_issued": 153, "votes_valid": 152, "votes_rejected": 1, "turnout": 64.56, "avg_age": 70.8, "chinese_pct": 11, "malay_pct": 86.5, "indian_pct": 0.8, "cand_votes": {"DEAZR": 92, "1BV04": 60}}, {"dm": "129/16/11 Sri Menanti", "pm": "SK Tunku Laksamana Nasir", "saluran": 2, "voters_total": 269, "ballots_issued": 188, "votes_valid": 188, "votes_rejected": 0, "turnout": 69.89, "avg_age": 49.5, "chinese_pct": 4.8, "malay_pct": 94.8, "indian_pct": 0, "cand_votes": {"DEAZR": 74, "1BV04": 114}}, {"dm": "129/16/11 Sri Menanti", "pm": "SK Tunku Laksamana Nasir", "saluran": 3, "voters_total": 269, "ballots_issued": 175, "votes_valid": 175, "votes_rejected": 0, "turnout": 65.06, "avg_age": 29.3, "chinese_pct": 1.5, "malay_pct": 94.4, "indian_pct": 1.1, "cand_votes": {"DEAZR": 71, "1BV04": 104}}, {"dm": "129/16/12 Kampung Sikai", "pm": "Balai Raya Kampung Sikai", "saluran": 1, "voters_total": 142, "ballots_issued": 86, "votes_valid": 85, "votes_rejected": 1, "turnout": 60.56, "avg_age": 73.3, "chinese_pct": 0, "malay_pct": 99.3, "indian_pct": 0, "cand_votes": {"DEAZR": 55, "1BV04": 30}}, {"dm": "129/16/12 Kampung Sikai", "pm": "Balai Raya Kampung Sikai", "saluran": 2, "voters_total": 255, "ballots_issued": 172, "votes_valid": 172, "votes_rejected": 0, "turnout": 67.45, "avg_age": 40.5, "chinese_pct": 0, "malay_pct": 98.8, "indian_pct": 0, "cand_votes": {"DEAZR": 80, "1BV04": 92}}, {"dm": "129/16/13 Gunong Pasir", "pm": "SK Yamtuan Antah Gunung Pasir", "saluran": 1, "voters_total": 175, "ballots_issued": 111, "votes_valid": 108, "votes_rejected": 3, "turnout": 63.43, "avg_age": 69, "chinese_pct": 0, "malay_pct": 100, "indian_pct": 0, "cand_votes": {"DEAZR": 76, "1BV04": 32}}, {"dm": "129/16/13 Gunong Pasir", "pm": "SK Yamtuan Antah Gunung Pasir", "saluran": 2, "voters_total": 376, "ballots_issued": 285, "votes_valid": 277, "votes_rejected": 8, "turnout": 75.8, "avg_age": 39.1, "chinese_pct": 0, "malay_pct": 100, "indian_pct": 0, "cand_votes": {"DEAZR": 137, "1BV04": 140}}, {"dm": "129/16/UP Undi Pos", "pm": "Undi Pos", "saluran": 1, "voters_total": 0, "ballots_issued": 102, "votes_valid": 90, "votes_rejected": 5, "turnout": null, "avg_age": null, "chinese_pct": null, "malay_pct": null, "indian_pct": null, "cand_votes": {"DEAZR": 45, "1BV04": 45}}]}, "se16": {"stats": {"date": "2026-08-01", "voters_total": 10105, "ballots_issued": 7845, "ballots_not_returned": 5, "votes_rejected": 84, "votes_valid": 7756, "majority": 4323, "n_candidates": 3, "voter_turnout": 77.63483424047502, "majority_perc": 55.73749355337802, "votes_rejected_perc": 1.0714285714285714}, "cands": [{"ballot_order": 1, "uid": "DEAZR", "name": "Muhammad Sufian bin Maradzi", "sex": "M", "ethnicity": "Malay", "age": 44, "party": "UMNO", "party_uid": "001-UMNO", "coalition": "BN", "coalition_uid": "001-BN", "votes": 5858, "votes_perc": 75.52862300154719, "rank": 1, "result": "won"}, {"ballot_order": 2, "uid": "HDJA0", "name": "Mohd Kamarul Arifin bin Mohd Wafa", "sex": "M", "ethnicity": "Malay", "age": 46, "party": "PKR", "party_uid": "078-PKR", "coalition": "PH", "coalition_uid": "007-PH", "votes": 1535, "votes_perc": 19.79112944816916, "rank": 2, "result": "lost"}, {"ballot_order": 3, "uid": "MV8C9", "name": "Megat D.Shahriman bin Zaharudin", "sex": "M", "ethnicity": "Malay", "age": 43, "party": "BERSATU", "party_uid": "107-BERSATU", "coalition": "BERSATU+", "coalition_uid": "016-BERSATU+", "votes": 363, "votes_perc": 4.680247550283651, "rank": 3, "result": "lost_deposit"}], "demo": {"voters_total": 10105, "male": 4967, "female": 5138, "ages": [["18-20", 343], ["21-29", 1622], ["30-39", 1823], ["40-49", 1811], ["50-59", 1680], ["60-69", 1471], ["70-79", 890], ["80-89", 365], ["90+", 100]], "ethnic": {"malay": 9290, "chinese": 216, "indian": 33, "orang_asli": 489, "other": 57}, "votertype": {"regular": 10090, "early": 15, "postal": 0}}, "dm": [{"dm": "129/16/00 Undi Awal", "num_saluran": 1, "voters": 15, "issued": 14, "valid": 14, "rejected": 0, "cand_votes": {"DEAZR": 4, "HDJA0": 10, "MV8C9": 0}, "turnout": 93.33}, {"dm": "129/16/01 Kampong Langkap", "num_saluran": 1, "voters": 431, "issued": 345, "valid": 339, "rejected": 6, "cand_votes": {"DEAZR": 260, "HDJA0": 76, "MV8C9": 3}, "turnout": 80.05}, {"dm": "129/16/02 Kampong Ulu Bendol", "num_saluran": 2, "voters": 836, "issued": 671, "valid": 667, "rejected": 4, "cand_votes": {"DEAZR": 549, "HDJA0": 102, "MV8C9": 16}, "turnout": 80.26}, {"dm": "129/16/03 Terachi", "num_saluran": 4, "voters": 1719, "issued": 1354, "valid": 1335, "rejected": 19, "cand_votes": {"DEAZR": 1032, "HDJA0": 255, "MV8C9": 48}, "turnout": 78.77}, {"dm": "129/16/04 Kampong Talang", "num_saluran": 2, "voters": 909, "issued": 714, "valid": 709, "rejected": 5, "cand_votes": {"DEAZR": 472, "HDJA0": 158, "MV8C9": 79}, "turnout": 78.55}, {"dm": "129/16/05 Kampong Gemetir", "num_saluran": 2, "voters": 938, "issued": 736, "valid": 727, "rejected": 9, "cand_votes": {"DEAZR": 512, "HDJA0": 180, "MV8C9": 35}, "turnout": 78.46}, {"dm": "129/16/06 Kampong Ibol", "num_saluran": 2, "voters": 883, "issued": 670, "valid": 667, "rejected": 3, "cand_votes": {"DEAZR": 516, "HDJA0": 126, "MV8C9": 25}, "turnout": 75.88}, {"dm": "129/16/07 Kampong Tengah", "num_saluran": 2, "voters": 607, "issued": 445, "valid": 445, "rejected": 0, "cand_votes": {"DEAZR": 340, "HDJA0": 88, "MV8C9": 17}, "turnout": 73.31}, {"dm": "129/16/08 Tanjong Ipoh", "num_saluran": 3, "voters": 1174, "issued": 837, "valid": 831, "rejected": 6, "cand_votes": {"DEAZR": 614, "HDJA0": 168, "MV8C9": 49}, "turnout": 71.29}, {"dm": "129/16/09 Kampung Gamin", "num_saluran": 1, "voters": 422, "issued": 315, "valid": 314, "rejected": 1, "cand_votes": {"DEAZR": 251, "HDJA0": 57, "MV8C9": 6}, "turnout": 74.64}, {"dm": "129/16/10 Kampong Buyau", "num_saluran": 2, "voters": 458, "issued": 353, "valid": 350, "rejected": 3, "cand_votes": {"DEAZR": 253, "HDJA0": 73, "MV8C9": 24}, "turnout": 77.07}, {"dm": "129/16/11 Sri Menanti", "num_saluran": 2, "voters": 759, "issued": 551, "valid": 550, "rejected": 1, "cand_votes": {"DEAZR": 430, "HDJA0": 79, "MV8C9": 41}, "turnout": 72.6}, {"dm": "129/16/12 Kampung Sikai", "num_saluran": 1, "voters": 401, "issued": 295, "valid": 293, "rejected": 2, "cand_votes": {"DEAZR": 213, "HDJA0": 74, "MV8C9": 6}, "turnout": 73.57}, {"dm": "129/16/13 Gunong Pasir", "num_saluran": 2, "voters": 553, "issued": 418, "valid": 406, "rejected": 12, "cand_votes": {"DEAZR": 324, "HDJA0": 72, "MV8C9": 10}, "turnout": 75.59}, {"dm": "129/16/UP Undi Pos", "num_saluran": 1, "voters": 0, "issued": 127, "valid": 109, "rejected": 13, "cand_votes": {"DEAZR": 88, "HDJA0": 17, "MV8C9": 4}, "turnout": null}], "saluran": [{"dm": "129/16/00 Undi Awal", "pm": "Ruang A, Dewan Serbaguna, Ibu Pejabat Polis Daerah Kuala Pilah", "saluran": 1, "voters_total": 15, "ballots_issued": 14, "votes_valid": 14, "votes_rejected": 0, "turnout": 93.33, "avg_age": 37.8, "chinese_pct": 0, "malay_pct": 86.7, "indian_pct": 0, "cand_votes": {"DEAZR": 4, "HDJA0": 10, "MV8C9": 0}}, {"dm": "129/16/01 Kampong Langkap", "pm": "Balai Raya Kampung Langkap", "saluran": 1, "voters_total": 431, "ballots_issued": 345, "votes_valid": 339, "votes_rejected": 6, "turnout": 80.05, "avg_age": 40.2, "chinese_pct": 0.5, "malay_pct": 3, "indian_pct": 0.2, "cand_votes": {"DEAZR": 260, "HDJA0": 76, "MV8C9": 3}}, {"dm": "129/16/02 Kampong Ulu Bendol", "pm": "SK Ulu Bendul", "saluran": 1, "voters_total": 350, "ballots_issued": 284, "votes_valid": 284, "votes_rejected": 0, "turnout": 81.14, "avg_age": 61.5, "chinese_pct": 0.9, "malay_pct": 98.6, "indian_pct": 0.3, "cand_votes": {"DEAZR": 227, "HDJA0": 47, "MV8C9": 10}}, {"dm": "129/16/02 Kampong Ulu Bendol", "pm": "SK Ulu Bendul", "saluran": 2, "voters_total": 486, "ballots_issued": 387, "votes_valid": 383, "votes_rejected": 4, "turnout": 79.63, "avg_age": 32.9, "chinese_pct": 0.2, "malay_pct": 99.4, "indian_pct": 0, "cand_votes": {"DEAZR": 322, "HDJA0": 55, "MV8C9": 6}}, {"dm": "129/16/03 Terachi", "pm": "SK Yamtuan Hitam", "saluran": 1, "voters_total": 400, "ballots_issued": 312, "votes_valid": 295, "votes_rejected": 17, "turnout": 78.0, "avg_age": 69, "chinese_pct": 0.5, "malay_pct": 97.3, "indian_pct": 0, "cand_votes": {"DEAZR": 219, "HDJA0": 64, "MV8C9": 12}}, {"dm": "129/16/03 Terachi", "pm": "SK Yamtuan Hitam", "saluran": 2, "voters_total": 400, "ballots_issued": 337, "votes_valid": 336, "votes_rejected": 1, "turnout": 84.25, "avg_age": 55, "chinese_pct": 0.8, "malay_pct": 95.3, "indian_pct": 0, "cand_votes": {"DEAZR": 260, "HDJA0": 61, "MV8C9": 15}}, {"dm": "129/16/03 Terachi", "pm": "SK Yamtuan Hitam", "saluran": 3, "voters_total": 459, "ballots_issued": 344, "votes_valid": 343, "votes_rejected": 1, "turnout": 74.95, "avg_age": 40.9, "chinese_pct": 0, "malay_pct": 95.6, "indian_pct": 0.2, "cand_votes": {"DEAZR": 285, "HDJA0": 51, "MV8C9": 7}}, {"dm": "129/16/03 Terachi", "pm": "SK Yamtuan Hitam", "saluran": 4, "voters_total": 460, "ballots_issued": 361, "votes_valid": 361, "votes_rejected": 0, "turnout": 78.48, "avg_age": 26.4, "chinese_pct": 0, "malay_pct": 91.5, "indian_pct": 0.2, "cand_votes": {"DEAZR": 268, "HDJA0": 79, "MV8C9": 14}}, {"dm": "129/16/04 Kampong Talang", "pm": "SK Talang", "saluran": 1, "voters_total": 400, "ballots_issued": 319, "votes_valid": 314, "votes_rejected": 5, "turnout": 79.75, "avg_age": 63, "chinese_pct": 0, "malay_pct": 100, "indian_pct": 0, "cand_votes": {"DEAZR": 215, "HDJA0": 75, "MV8C9": 24}}, {"dm": "129/16/04 Kampong Talang", "pm": "SK Talang", "saluran": 2, "voters_total": 509, "ballots_issued": 395, "votes_valid": 395, "votes_rejected": 0, "turnout": 77.6, "avg_age": 35.5, "chinese_pct": 0.2, "malay_pct": 98.8, "indian_pct": 0, "cand_votes": {"DEAZR": 257, "HDJA0": 83, "MV8C9": 55}}, {"dm": "129/16/05 Kampong Gemetir", "pm": "SMK Dato' Abdul Samad", "saluran": 1, "voters_total": 400, "ballots_issued": 328, "votes_valid": 321, "votes_rejected": 7, "turnout": 82.0, "avg_age": 63.5, "chinese_pct": 0.8, "malay_pct": 99, "indian_pct": 0, "cand_votes": {"DEAZR": 231, "HDJA0": 76, "MV8C9": 14}}, {"dm": "129/16/05 Kampong Gemetir", "pm": "SMK Dato' Abdul Samad", "saluran": 2, "voters_total": 538, "ballots_issued": 408, "votes_valid": 406, "votes_rejected": 2, "turnout": 75.84, "avg_age": 33.6, "chinese_pct": 0, "malay_pct": 99.1, "indian_pct": 0.6, "cand_votes": {"DEAZR": 281, "HDJA0": 104, "MV8C9": 21}}, {"dm": "129/16/06 Kampong Ibol", "pm": "Dewan Orang Ramai Tanjung Ipoh", "saluran": 1, "voters_total": 400, "ballots_issued": 313, "votes_valid": 311, "votes_rejected": 2, "turnout": 78.25, "avg_age": 62.6, "chinese_pct": 4.5, "malay_pct": 94.8, "indian_pct": 0.3, "cand_votes": {"DEAZR": 237, "HDJA0": 63, "MV8C9": 11}}, {"dm": "129/16/06 Kampong Ibol", "pm": "Dewan Orang Ramai Tanjung Ipoh", "saluran": 2, "voters_total": 483, "ballots_issued": 357, "votes_valid": 356, "votes_rejected": 1, "turnout": 73.91, "avg_age": 31.4, "chinese_pct": 1.4, "malay_pct": 97.5, "indian_pct": 0, "cand_votes": {"DEAZR": 279, "HDJA0": 63, "MV8C9": 14}}, {"dm": "129/16/07 Kampong Tengah", "pm": "SK Yamtuan Lenggang", "saluran": 1, "voters_total": 250, "ballots_issued": 188, "votes_valid": 188, "votes_rejected": 0, "turnout": 75.2, "avg_age": 68.6, "chinese_pct": 0.8, "malay_pct": 99.2, "indian_pct": 0, "cand_votes": {"DEAZR": 147, "HDJA0": 34, "MV8C9": 7}}, {"dm": "129/16/07 Kampong Tengah", "pm": "SK Yamtuan Lenggang", "saluran": 2, "voters_total": 357, "ballots_issued": 257, "votes_valid": 257, "votes_rejected": 0, "turnout": 71.99, "avg_age": 38.1, "chinese_pct": 0.6, "malay_pct": 97.8, "indian_pct": 0.3, "cand_votes": {"DEAZR": 193, "HDJA0": 54, "MV8C9": 10}}, {"dm": "129/16/08 Tanjong Ipoh", "pm": "SK Dato' Idris", "saluran": 1, "voters_total": 300, "ballots_issued": 193, "votes_valid": 189, "votes_rejected": 4, "turnout": 64.33, "avg_age": 71.1, "chinese_pct": 21.3, "malay_pct": 75, "indian_pct": 2.3, "cand_votes": {"DEAZR": 126, "HDJA0": 53, "MV8C9": 10}}, {"dm": "129/16/08 Tanjong Ipoh", "pm": "SK Dato' Idris", "saluran": 2, "voters_total": 300, "ballots_issued": 226, "votes_valid": 226, "votes_rejected": 0, "turnout": 75.33, "avg_age": 57.2, "chinese_pct": 9.3, "malay_pct": 88.3, "indian_pct": 1.7, "cand_votes": {"DEAZR": 169, "HDJA0": 48, "MV8C9": 9}}, {"dm": "129/16/08 Tanjong Ipoh", "pm": "SK Dato' Idris", "saluran": 3, "voters_total": 574, "ballots_issued": 418, "votes_valid": 416, "votes_rejected": 2, "turnout": 72.82, "avg_age": 35.4, "chinese_pct": 7.1, "malay_pct": 89.9, "indian_pct": 0.5, "cand_votes": {"DEAZR": 319, "HDJA0": 67, "MV8C9": 30}}, {"dm": "129/16/09 Kampung Gamin", "pm": "Balai Raya Kampung Gamin", "saluran": 1, "voters_total": 422, "ballots_issued": 315, "votes_valid": 314, "votes_rejected": 1, "turnout": 74.64, "avg_age": 51, "chinese_pct": 0, "malay_pct": 99.1, "indian_pct": 0.7, "cand_votes": {"DEAZR": 251, "HDJA0": 57, "MV8C9": 6}}, {"dm": "129/16/10 Kampong Buyau", "pm": "SMK Tunku Besar Burhanuddin", "saluran": 1, "voters_total": 200, "ballots_issued": 152, "votes_valid": 151, "votes_rejected": 1, "turnout": 76.0, "avg_age": 67.5, "chinese_pct": 0, "malay_pct": 99.5, "indian_pct": 0, "cand_votes": {"DEAZR": 103, "HDJA0": 39, "MV8C9": 9}}, {"dm": "129/16/10 Kampong Buyau", "pm": "SMK Tunku Besar Burhanuddin", "saluran": 2, "voters_total": 258, "ballots_issued": 201, "votes_valid": 199, "votes_rejected": 2, "turnout": 77.91, "avg_age": 37.8, "chinese_pct": 0, "malay_pct": 97.3, "indian_pct": 0.8, "cand_votes": {"DEAZR": 150, "HDJA0": 34, "MV8C9": 15}}, {"dm": "129/16/11 Sri Menanti", "pm": "SK Tunku Laksamana Nasir", "saluran": 1, "voters_total": 300, "ballots_issued": 216, "votes_valid": 216, "votes_rejected": 0, "turnout": 72.0, "avg_age": 68, "chinese_pct": 9.7, "malay_pct": 88.3, "indian_pct": 0.3, "cand_votes": {"DEAZR": 164, "HDJA0": 40, "MV8C9": 12}}, {"dm": "129/16/11 Sri Menanti", "pm": "SK Tunku Laksamana Nasir", "saluran": 2, "voters_total": 459, "ballots_issued": 335, "votes_valid": 334, "votes_rejected": 1, "turnout": 72.98, "avg_age": 37.5, "chinese_pct": 2.2, "malay_pct": 95.4, "indian_pct": 0.7, "cand_votes": {"DEAZR": 266, "HDJA0": 39, "MV8C9": 29}}, {"dm": "129/16/12 Kampung Sikai", "pm": "Balai Raya Kampung Sikai", "saluran": 1, "voters_total": 401, "ballots_issued": 295, "votes_valid": 293, "votes_rejected": 2, "turnout": 73.57, "avg_age": 51.8, "chinese_pct": 0, "malay_pct": 99, "indian_pct": 0, "cand_votes": {"DEAZR": 213, "HDJA0": 74, "MV8C9": 6}}, {"dm": "129/16/13 Gunong Pasir", "pm": "SK Yamtuan Antah Gunung Pasir", "saluran": 1, "voters_total": 200, "ballots_issued": 154, "votes_valid": 145, "votes_rejected": 9, "turnout": 77.0, "avg_age": 67.2, "chinese_pct": 0, "malay_pct": 100, "indian_pct": 0, "cand_votes": {"DEAZR": 116, "HDJA0": 26, "MV8C9": 3}}, {"dm": "129/16/13 Gunong Pasir", "pm": "SK Yamtuan Antah Gunung Pasir", "saluran": 2, "voters_total": 353, "ballots_issued": 264, "votes_valid": 261, "votes_rejected": 3, "turnout": 74.79, "avg_age": 38.6, "chinese_pct": 0, "malay_pct": 100, "indian_pct": 0, "cand_votes": {"DEAZR": 208, "HDJA0": 46, "MV8C9": 7}}, {"dm": "129/16/UP Undi Pos", "pm": "Undi Pos", "saluran": 1, "voters_total": 0, "ballots_issued": 127, "votes_valid": 109, "votes_rejected": 13, "turnout": null, "avg_age": null, "chinese_pct": null, "malay_pct": null, "indian_pct": null, "cand_votes": {"DEAZR": 88, "HDJA0": 17, "MV8C9": 4}}]}, "prev": {"code": "N15", "seat": "N.15 Juasseh"}, "next": {"code": "N17", "seat": "N.17 Senaling"}};</script>
+  <script src="../assets/common.js"></script>
+  <script src="../assets/seat.js"></script>
+</body>
+</html>
